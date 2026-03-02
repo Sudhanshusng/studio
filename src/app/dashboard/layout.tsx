@@ -1,13 +1,15 @@
+
 'use client';
 
 import { SidebarProvider, Sidebar, SidebarContent, SidebarHeader, SidebarFooter, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarTrigger, SidebarInset, SidebarGroup, SidebarGroupLabel, SidebarGroupContent } from '@/components/ui/sidebar';
 import { Separator } from '@/components/ui/separator';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { LayoutDashboard, Store, BarChart3, Settings, Bell, Search, LogOut, Pizza, Users, TrendingUp, HelpCircle } from 'lucide-react';
+import { LayoutDashboard, Store, BarChart3, Settings, Bell, Search, LogOut, Pizza, Users, TrendingUp, HelpCircle, MessageSquare, Sparkles } from 'lucide-react';
 import { usePathname, useRouter } from 'next/navigation';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import Link from 'next/link';
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -16,13 +18,14 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
   const navigation = [
     { name: 'Dashboard', href: isAdmin ? '/dashboard/admin' : '/dashboard/franchise', icon: LayoutDashboard },
-    { name: 'Analytics', href: '#', icon: BarChart3 },
+    { name: 'Customer Feedback', href: '/dashboard/reviews', icon: MessageSquare },
+    { name: 'AI Intelligence', href: '/dashboard/intelligence', icon: Sparkles },
     { name: 'Marketing', href: '#', icon: TrendingUp },
-    { name: 'Settings', href: '#', icon: Settings },
+    { name: 'Settings', href: '/dashboard/settings', icon: Settings },
   ];
 
   if (isAdmin) {
-    navigation.splice(1, 0, { name: 'Store Fleet', href: '#', icon: Store });
+    navigation.splice(1, 0, { name: 'Store Fleet', href: '/dashboard/admin', icon: Store });
     navigation.splice(2, 0, { name: 'Owner Directory', href: '#', icon: Users });
   }
 
@@ -36,7 +39,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         <Sidebar className="border-r border-border/50">
           <SidebarHeader className="h-16 flex items-center px-6">
             <div className="flex items-center gap-3">
-              <div className="bg-primary p-2 rounded-xl">
+              <div className="bg-primary p-2 rounded-xl shadow-lg shadow-primary/20">
                 <Pizza className="h-5 w-5 text-white" />
               </div>
               <span className="font-bold text-lg text-foreground tracking-tight">QSR Compass</span>
@@ -44,7 +47,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           </SidebarHeader>
           <SidebarContent>
             <SidebarGroup>
-              <SidebarGroupLabel>Main Navigation</SidebarGroupLabel>
+              <SidebarGroupLabel className="uppercase tracking-widest text-[10px] font-black text-muted-foreground/60 mb-2">Main Navigation</SidebarGroupLabel>
               <SidebarGroupContent>
                 <SidebarMenu>
                   {navigation.map((item) => (
@@ -52,12 +55,12 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                       <SidebarMenuButton 
                         asChild 
                         isActive={pathname === item.href}
-                        className="h-11 px-4"
+                        className="h-11 px-4 group data-[active=true]:bg-primary/5 data-[active=true]:text-primary"
                       >
-                        <a href={item.href}>
-                          <item.icon className="h-5 w-5" />
-                          <span className="font-medium">{item.name}</span>
-                        </a>
+                        <Link href={item.href}>
+                          <item.icon className="h-5 w-5 group-data-[active=true]:text-primary" />
+                          <span className="font-semibold">{item.name}</span>
+                        </Link>
                       </SidebarMenuButton>
                     </SidebarMenuItem>
                   ))}
@@ -66,30 +69,30 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             </SidebarGroup>
 
             <SidebarGroup className="mt-auto">
-              <SidebarGroupLabel>Support</SidebarGroupLabel>
+              <SidebarGroupLabel className="uppercase tracking-widest text-[10px] font-black text-muted-foreground/60">Support</SidebarGroupLabel>
               <SidebarGroupContent>
                 <SidebarMenu>
                   <SidebarMenuItem>
                     <SidebarMenuButton className="h-11 px-4">
                       <HelpCircle className="h-5 w-5" />
-                      <span>Documentation</span>
+                      <span className="font-semibold">Documentation</span>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 </SidebarMenu>
               </SidebarGroupContent>
             </SidebarGroup>
           </SidebarContent>
-          <SidebarFooter className="p-4 border-t border-border/50">
+          <SidebarFooter className="p-4 border-t border-border/50 bg-muted/5">
             <div className="flex items-center gap-3 px-2 py-2">
-              <Avatar className="h-10 w-10 border-2 border-primary/10">
+              <Avatar className="h-10 w-10 border-2 border-primary/10 shadow-sm">
                 <AvatarImage src={isAdmin ? "https://picsum.photos/seed/admin/100/100" : "https://picsum.photos/seed/owner/100/100"} />
-                <AvatarFallback>{isAdmin ? 'AD' : 'FO'}</AvatarFallback>
+                <AvatarFallback className="font-bold">{isAdmin ? 'AD' : 'AM'}</AvatarFallback>
               </Avatar>
               <div className="flex-1 overflow-hidden">
-                <p className="text-sm font-semibold truncate text-foreground">{isAdmin ? 'Super Admin' : 'Surat Owner'}</p>
-                <p className="text-xs text-muted-foreground truncate">{isAdmin ? 'Head Office' : 'Store #1024'}</p>
+                <p className="text-sm font-bold truncate text-foreground">{isAdmin ? 'Super Admin' : 'Arjun Mehta'}</p>
+                <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider truncate">{isAdmin ? 'Brand HQ' : 'Owner'}</p>
               </div>
-              <Button variant="ghost" size="icon" className="text-muted-foreground" onClick={handleLogout}>
+              <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-destructive transition-colors" onClick={handleLogout}>
                 <LogOut className="h-4 w-4" />
               </Button>
             </div>
@@ -104,33 +107,33 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               <div className="relative w-full max-w-md hidden sm:block">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                 <Input 
-                  placeholder="Search stores, metrics, or reports..." 
-                  className="pl-9 bg-muted/50 border-none h-10 ring-offset-background"
+                  placeholder="Search metrics or insights..." 
+                  className="pl-9 bg-muted/30 border-none h-10 ring-offset-background font-medium focus-visible:bg-muted/50"
                 />
               </div>
             </div>
 
             <div className="flex items-center gap-3">
-              <Button variant="ghost" size="icon" className="relative">
+              <Button variant="ghost" size="icon" className="relative h-10 w-10">
                 <Bell className="h-5 w-5" />
-                <span className="absolute top-2 right-2 h-2 w-2 bg-destructive rounded-full" />
+                <span className="absolute top-2.5 right-2.5 h-2 w-2 bg-rose-500 rounded-full border-2 border-white" />
               </Button>
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="outline" className="gap-2 hidden sm:flex border-border/50">
+                  <Button variant="outline" className="gap-3 hidden sm:flex border-border/50 bg-white h-10 px-4 font-bold rounded-lg shadow-sm">
                     <div className="flex flex-col items-end leading-none">
-                      <span className="text-xs font-semibold">{isAdmin ? 'Brand HQ' : 'Surat Store'}</span>
-                      <span className="text-[10px] text-muted-foreground uppercase tracking-wider">{isAdmin ? 'Admin' : 'Franchise'}</span>
+                      <span className="text-xs font-black">{isAdmin ? 'Brand HQ' : 'Spice House'}</span>
+                      <span className="text-[9px] text-muted-foreground uppercase tracking-wider">{isAdmin ? 'Admin' : 'Store #1024'}</span>
                     </div>
                   </Button>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="w-56">
-                  <DropdownMenuLabel>My Account</DropdownMenuLabel>
+                <DropdownMenuContent align="end" className="w-56 mt-2">
+                  <DropdownMenuLabel className="font-bold">My Account</DropdownMenuLabel>
                   <DropdownMenuSeparator />
-                  <DropdownMenuItem>Profile Settings</DropdownMenuItem>
-                  <DropdownMenuItem>Notification Prefs</DropdownMenuItem>
+                  <DropdownMenuItem className="font-medium">Profile Settings</DropdownMenuItem>
+                  <DropdownMenuItem className="font-medium">Notification Prefs</DropdownMenuItem>
                   <DropdownMenuSeparator />
-                  <DropdownMenuItem onClick={handleLogout} className="text-destructive">
+                  <DropdownMenuItem onClick={handleLogout} className="text-rose-600 font-bold">
                     <LogOut className="mr-2 h-4 w-4" />
                     Logout
                   </DropdownMenuItem>
@@ -139,8 +142,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             </div>
           </header>
 
-          <main className="flex-1 overflow-y-auto p-6 md:p-8">
-            <div className="max-w-[1400px] mx-auto space-y-8">
+          <main className="flex-1 overflow-y-auto p-6 md:p-8 lg:p-10">
+            <div className="max-w-[1400px] mx-auto">
               {children}
             </div>
           </main>

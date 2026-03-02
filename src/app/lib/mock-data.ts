@@ -9,104 +9,85 @@ export interface Store {
   status: StoreStatus;
   revenue: number;
   revenueChange: number;
+  todayRevenue: number;
+  todayRevenueChange: number;
   orders: number;
   ordersChange: number;
+  aov: number;
+  aovChange: number;
+  cancellations: number;
+  cancellationsChange: number;
   rating: number;
   ratingChange: number;
   healthScore: number;
   scoreChange: number;
   recentReviewsSummary?: string;
+  sources: { name: string; value: number; orders: number }[];
 }
 
 export const MOCK_STORES: Store[] = [
   {
     id: 'store-1',
-    name: 'Mumbai Central',
-    location: 'Mumbai, MH',
+    name: 'Spice House - Koramangala',
+    location: 'Bangalore, KA',
     ownerId: 'owner-1',
     status: 'Good',
     revenue: 450000,
     revenueChange: 15.2,
+    todayRevenue: 42500,
+    todayRevenueChange: 8.4,
     orders: 1200,
     ordersChange: 8.5,
+    aov: 375,
+    aovChange: 2.1,
+    cancellations: 4,
+    cancellationsChange: -12,
     rating: 4.6,
     ratingChange: 0.1,
     healthScore: 92,
     scoreChange: 3,
-    recentReviewsSummary: "Customers love the quick service and the hygiene standards. Most praised for the new burger range."
+    recentReviewsSummary: "Customers love the quick service and the hygiene standards.",
+    sources: [
+      { name: 'Swiggy', value: 45, orders: 540 },
+      { name: 'Zomato', value: 40, orders: 480 },
+      { name: 'Direct', value: 15, orders: 180 },
+    ]
   },
   {
     id: 'store-2',
-    name: 'Jaipur Pink City',
-    location: 'Jaipur, RJ',
+    name: 'Mumbai Central',
+    location: 'Mumbai, MH',
     ownerId: 'owner-2',
     status: 'Needs Attention',
     revenue: 210000,
     revenueChange: -12.4,
+    todayRevenue: 18000,
+    todayRevenueChange: -5.2,
     orders: 850,
     ordersChange: -5.2,
+    aov: 310,
+    aovChange: -1.5,
+    cancellations: 12,
+    cancellationsChange: 25,
     rating: 4.1,
     ratingChange: -0.2,
     healthScore: 68,
     scoreChange: -7,
-    recentReviewsSummary: "Significant drop in revenue noted. Some complaints about delivery delays during peak hours."
-  },
-  {
-    id: 'store-3',
-    name: 'Surat Heritage',
-    location: 'Surat, GJ',
-    ownerId: 'owner-1',
-    status: 'Critical',
-    revenue: 180000,
-    revenueChange: -5.1,
-    orders: 620,
-    ordersChange: -12.0,
-    rating: 3.8,
-    ratingChange: -0.4,
-    healthScore: 54,
-    scoreChange: -12,
-    recentReviewsSummary: "Common complaints regarding food consistency and staff behavior. Action required immediately."
-  },
-  {
-    id: 'store-4',
-    name: 'Delhi Metro',
-    location: 'New Delhi, DL',
-    ownerId: 'owner-3',
-    status: 'Good',
-    revenue: 520000,
-    revenueChange: 22.1,
-    orders: 1540,
-    ordersChange: 18.2,
-    rating: 4.8,
-    ratingChange: 0.2,
-    healthScore: 96,
-    scoreChange: 4,
-    recentReviewsSummary: "Top performing store. Excellent feedback on all fronts. 'Highly recommended' by local food bloggers."
-  },
-  {
-    id: 'store-5',
-    name: 'Bangalore Tech Park',
-    location: 'Bangalore, KA',
-    ownerId: 'owner-4',
-    status: 'Good',
-    revenue: 380000,
-    revenueChange: 4.5,
-    orders: 980,
-    ordersChange: 2.1,
-    rating: 4.4,
-    ratingChange: 0.0,
-    healthScore: 88,
-    scoreChange: 1,
-    recentReviewsSummary: "Steady performance. Good traction among office workers. Praised for meal combos."
+    recentReviewsSummary: "Complaints about delivery delays during peak hours.",
+    sources: [
+      { name: 'Swiggy', value: 55, orders: 467 },
+      { name: 'Zomato', value: 35, orders: 297 },
+      { name: 'Direct', value: 10, orders: 86 },
+    ]
   }
 ];
 
 export const MOCK_REVIEWS = [
-  { id: 'rev-1', storeId: 'store-2', rating: 5, comment: "The food was fresh and hot!", sentiment: 'positive' },
-  { id: 'rev-2', storeId: 'store-2', rating: 2, comment: "Delivery took over an hour. Very disappointed.", sentiment: 'negative' },
-  { id: 'rev-3', storeId: 'store-2', rating: 4, comment: "Good taste, but a bit pricey.", sentiment: 'neutral' },
-  { id: 'rev-4', storeId: 'store-2', rating: 1, comment: "Item was missing from my order.", sentiment: 'negative' },
-  { id: 'rev-5', storeId: 'store-2', rating: 5, comment: "Excellent service at the counter.", sentiment: 'positive' },
+  { id: 'rev-1', storeId: 'store-1', rating: 5, comment: "The Paneer Tikka was fresh and hot!", sentiment: 'positive', date: '2 hours ago', replied: false },
+  { id: 'rev-2', storeId: 'store-1', rating: 2, comment: "Delivery took over an hour. Very disappointed.", sentiment: 'negative', date: '5 hours ago', replied: false },
+  { id: 'rev-3', storeId: 'store-1', rating: 4, comment: "Good taste, but a bit pricey.", sentiment: 'neutral', date: 'Yesterday', replied: true },
+  { id: 'rev-4', storeId: 'store-1', rating: 1, comment: "Item was missing from my order.", sentiment: 'negative', date: 'Yesterday', replied: false },
+  { id: 'rev-5', storeId: 'store-1', rating: 5, comment: "Excellent service at the counter.", sentiment: 'positive', date: '2 days ago', replied: true },
 ];
 
 export const MOCK_HOURLY_ORDERS = [
@@ -118,8 +99,8 @@ export const MOCK_HOURLY_ORDERS = [
   { hour: '4pm', orders: 25 },
   { hour: '5pm', orders: 40 },
   { hour: '6pm', orders: 95 },
-  { hour: '7pm', orders: 120 },
-  { hour: '8pm', orders: 150 },
+  { hour: '7pm', orders: 140, isPeak: true },
+  { hour: '8pm', orders: 150, isPeak: true },
   { hour: '9pm', orders: 110 },
   { hour: '10pm', orders: 50 },
 ];
