@@ -1,4 +1,3 @@
-
 'use client';
 
 import { SidebarProvider, Sidebar, SidebarContent, SidebarHeader, SidebarFooter, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarTrigger, SidebarInset, SidebarGroup, SidebarGroupLabel, SidebarGroupContent } from '@/components/ui/sidebar';
@@ -123,7 +122,6 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                       <span className="text-xs font-semibold">{isAdmin ? 'Brand HQ' : 'Surat Store'}</span>
                       <span className="text-[10px] text-muted-foreground uppercase tracking-wider">{isAdmin ? 'Admin' : 'Franchise'}</span>
                     </div>
-                  </Avatar>
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-56">
