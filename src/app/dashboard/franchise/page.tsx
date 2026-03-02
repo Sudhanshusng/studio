@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState } from 'react';
@@ -9,6 +8,7 @@ import { MOCK_STORES, MOCK_HOURLY_ORDERS, MOCK_REVENUE_TRENDS } from '@/app/lib/
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, ResponsiveContainer, Cell } from 'recharts';
 import { TrendingUp, TrendingDown, Package, IndianRupee, Sparkles, Clock, AlertCircle, CheckCircle2, Info } from 'lucide-react';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+import Link from 'next/link';
 
 export default function FranchiseDashboard() {
   const store = MOCK_STORES[0]; // Spice House - Koramangala
@@ -22,8 +22,8 @@ export default function FranchiseDashboard() {
           <p className="text-muted-foreground">{store.name} • Last 7 Days Overview</p>
         </div>
         <div className="flex items-center gap-3">
-          <Button variant="outline" className="border-border/50 bg-white">Last 7 Days</Button>
-          <Button variant="outline" className="border-border/50 bg-white">Export</Button>
+          <Button variant="outline" className="border-border/50 bg-white cursor-pointer">Last 7 Days</Button>
+          <Button variant="outline" className="border-border/50 bg-white cursor-pointer">Export</Button>
         </div>
       </div>
 
@@ -146,18 +146,21 @@ export default function FranchiseDashboard() {
                 title="3 Unanswered Reviews" 
                 description="1-star reviews need immediate attention to maintain store score."
                 action="Reply Now"
+                href="/dashboard/reviews"
                 status="critical"
               />
               <AttentionCard 
                 title="Low Tuesday Demand" 
                 description="Orders dropped by 40% last Tuesday. Consider a lunch promo."
                 action="Create Promo"
+                href="/dashboard/marketing"
                 status="warning"
               />
               <AttentionCard 
                 title="Top Seller Drop" 
                 description="Paneer Tikka sales are down. Check packaging consistency."
                 action="Check Details"
+                href="/dashboard/intelligence"
                 status="opportunity"
               />
             </div>
@@ -178,8 +181,8 @@ export default function FranchiseDashboard() {
               <div className="text-xs font-bold text-muted-foreground uppercase tracking-widest bg-white/50 px-2 py-1 rounded">AI Confidence: 82%</div>
             </div>
           </div>
-          <Button size="lg" className="px-10 h-14 text-base font-bold shadow-xl shadow-primary/20">
-            See How to Capture This
+          <Button asChild size="lg" className="px-10 h-14 text-base font-bold shadow-xl shadow-primary/20 cursor-pointer">
+            <Link href="/dashboard/intelligence">See How to Capture This</Link>
           </Button>
         </CardContent>
       </Card>
@@ -226,7 +229,7 @@ function HealthBar({ label, value }: { label: string; value: number }) {
   );
 }
 
-function AttentionCard({ title, description, action, status }: { title: string; description: string; action: string; status: 'critical' | 'warning' | 'opportunity' }) {
+function AttentionCard({ title, description, action, href, status }: { title: string; description: string; action: string; href: string; status: 'critical' | 'warning' | 'opportunity' }) {
   const styles = {
     critical: 'border-rose-200 bg-rose-50/50 text-rose-700',
     warning: 'border-amber-200 bg-amber-50/50 text-amber-700',
@@ -238,8 +241,8 @@ function AttentionCard({ title, description, action, status }: { title: string; 
         <h4 className="text-sm font-bold leading-tight">{title}</h4>
         <p className="text-xs leading-relaxed opacity-90">{description}</p>
       </div>
-      <Button variant="link" className={`p-0 h-auto text-xs font-bold mt-3 justify-start ${styles[status]}`}>
-        {action} →
+      <Button asChild variant="link" className={`p-0 h-auto text-xs font-bold mt-3 justify-start cursor-pointer ${styles[status]}`}>
+        <Link href={href}>{action} →</Link>
       </Button>
     </div>
   );

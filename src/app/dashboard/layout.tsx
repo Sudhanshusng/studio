@@ -19,13 +19,14 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     { name: 'Dashboard', href: isAdmin ? '/dashboard/admin' : '/dashboard/franchise', icon: LayoutDashboard },
     { name: 'Customer Feedback', href: '/dashboard/reviews', icon: MessageSquare },
     { name: 'AI Intelligence', href: '/dashboard/intelligence', icon: Sparkles },
-    { name: 'Marketing', href: '#', icon: TrendingUp },
+    { name: 'Marketing', href: '/dashboard/marketing', icon: TrendingUp },
     { name: 'Settings', href: '/dashboard/settings', icon: Settings },
   ];
 
   if (isAdmin) {
+    // Admin specific navigation inserts
     navigation.splice(1, 0, { name: 'Store Fleet', href: '/dashboard/admin', icon: Store });
-    navigation.splice(2, 0, { name: 'Owner Directory', href: '#', icon: Users });
+    navigation.splice(2, 0, { name: 'Owner Directory', href: '/dashboard/owners', icon: Users });
   }
 
   const handleLogout = () => {
@@ -37,12 +38,12 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       <div className="flex h-screen w-full bg-background overflow-hidden">
         <Sidebar className="border-r border-border/50">
           <SidebarHeader className="h-16 flex items-center px-6">
-            <div className="flex items-center gap-3">
+            <Link href="/" className="flex items-center gap-3">
               <div className="bg-primary p-2 rounded-xl shadow-lg shadow-primary/20">
                 <Activity className="h-5 w-5 text-white" />
               </div>
               <span className="font-bold text-lg text-foreground tracking-tight">Pulse</span>
-            </div>
+            </Link>
           </SidebarHeader>
           <SidebarContent>
             <SidebarGroup>
@@ -72,9 +73,11 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               <SidebarGroupContent>
                 <SidebarMenu>
                   <SidebarMenuItem>
-                    <SidebarMenuButton className="h-11 px-4">
-                      <HelpCircle className="h-5 w-5" />
-                      <span className="font-semibold">Documentation</span>
+                    <SidebarMenuButton asChild className="h-11 px-4">
+                      <Link href="/dashboard/settings">
+                        <HelpCircle className="h-5 w-5" />
+                        <span className="font-semibold">Documentation</span>
+                      </Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 </SidebarMenu>
@@ -129,10 +132,14 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                 <DropdownMenuContent align="end" className="w-56 mt-2">
                   <DropdownMenuLabel className="font-bold">My Account</DropdownMenuLabel>
                   <DropdownMenuSeparator />
-                  <DropdownMenuItem className="font-medium">Profile Settings</DropdownMenuItem>
-                  <DropdownMenuItem className="font-medium">Notification Prefs</DropdownMenuItem>
+                  <DropdownMenuItem asChild className="font-medium cursor-pointer">
+                    <Link href="/dashboard/settings">Profile Settings</Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem asChild className="font-medium cursor-pointer">
+                    <Link href="/dashboard/settings">Notification Prefs</Link>
+                  </DropdownMenuItem>
                   <DropdownMenuSeparator />
-                  <DropdownMenuItem onClick={handleLogout} className="text-rose-600 font-bold">
+                  <DropdownMenuItem onClick={handleLogout} className="text-rose-600 font-bold cursor-pointer">
                     <LogOut className="mr-2 h-4 w-4" />
                     Logout
                   </DropdownMenuItem>
