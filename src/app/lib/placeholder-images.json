@@ -1,0 +1,23 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "restaurant-hero",
+      "description": "Modern restaurant interior",
+      "imageUrl": "https://picsum.photos/seed/restaurant1/1200/400",
+      "imageHint": "restaurant interior"
+    },
+    {
+      "id": "avatar-admin",
+      "description": "Admin user profile picture",
+      "imageUrl": "https://picsum.photos/seed/admin/100/100",
+      "imageHint": "professional man"
+    },
+    {
+      "id": "avatar-franchise",
+      "description": "Franchise owner profile picture",
+      "imageUrl": "https://picsum.photos/seed/owner/100/100",
+      "imageHint": "professional woman"
+    }
+  ]
+}
