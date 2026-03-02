@@ -55,7 +55,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                       <SidebarMenuButton 
                         asChild 
                         isActive={pathname === item.href}
-                        className="h-11 px-4 group data-[active=true]:bg-primary/5 data-[active=true]:text-primary"
+                        className="h-11 px-4 group data-[active=true]:bg-primary/5 data-[active=true]:text-primary cursor-pointer"
                       >
                         <Link href={item.href}>
                           <item.icon className="h-5 w-5 group-data-[active=true]:text-primary" />
@@ -73,7 +73,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               <SidebarGroupContent>
                 <SidebarMenu>
                   <SidebarMenuItem>
-                    <SidebarMenuButton asChild className="h-11 px-4">
+                    <SidebarMenuButton asChild className="h-11 px-4 cursor-pointer">
                       <Link href="/dashboard/settings">
                         <HelpCircle className="h-5 w-5" />
                         <span className="font-semibold">Documentation</span>
@@ -94,7 +94,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                 <p className="text-sm font-bold truncate text-foreground">{isAdmin ? 'Super Admin' : 'Arjun Mehta'}</p>
                 <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider truncate">{isAdmin ? 'Brand HQ' : 'Owner'}</p>
               </div>
-              <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-destructive transition-colors" onClick={handleLogout}>
+              <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-destructive transition-colors cursor-pointer" onClick={handleLogout}>
                 <LogOut className="h-4 w-4" />
               </Button>
             </div>
@@ -116,13 +116,13 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             </div>
 
             <div className="flex items-center gap-3">
-              <Button variant="ghost" size="icon" className="relative h-10 w-10">
+              <Button variant="ghost" size="icon" className="relative h-10 w-10 cursor-pointer">
                 <Bell className="h-5 w-5" />
                 <span className="absolute top-2.5 right-2.5 h-2 w-2 bg-rose-500 rounded-full border-2 border-white" />
               </Button>
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="outline" className="gap-3 hidden sm:flex border-border/50 bg-white h-10 px-4 font-bold rounded-lg shadow-sm">
+                  <Button variant="outline" className="gap-3 hidden sm:flex border-border/50 bg-white h-10 px-4 font-bold rounded-lg shadow-sm cursor-pointer">
                     <div className="flex flex-col items-end leading-none">
                       <span className="text-xs font-black">{isAdmin ? 'Brand HQ' : 'Spice House'}</span>
                       <span className="text-[9px] text-muted-foreground uppercase tracking-wider">{isAdmin ? 'Admin' : 'Store #1024'}</span>

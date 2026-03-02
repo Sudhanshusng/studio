@@ -14,7 +14,7 @@ export default function MarketingPage() {
           <h1 className="text-3xl font-bold tracking-tight text-foreground">Marketing & Growth</h1>
           <p className="text-muted-foreground">Launch targeted campaigns to boost your revenue</p>
         </div>
-        <Button className="gap-2 shadow-lg shadow-primary/20">
+        <Button className="gap-2 shadow-lg shadow-primary/20 font-bold cursor-pointer">
           <Megaphone className="h-4 w-4" />
           Create New Campaign
         </Button>
@@ -27,9 +27,9 @@ export default function MarketingPage() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <Card className="border-none shadow-sm">
+        <Card className="border-none shadow-sm bg-white">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2">
+            <CardTitle className="flex items-center gap-2 text-lg">
               <Sparkles className="h-5 w-5 text-primary" />
               AI Recommended Campaigns
             </CardTitle>
@@ -49,16 +49,16 @@ export default function MarketingPage() {
           </CardContent>
         </Card>
 
-        <Card className="border-none shadow-sm">
+        <Card className="border-none shadow-sm bg-white">
           <CardHeader>
-            <CardTitle>Active Channels</CardTitle>
+            <CardTitle className="text-lg">Active Channels</CardTitle>
             <CardDescription>Where your growth is coming from</CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
             <ChannelRow name="Instagram Ads" reach="12,000" conversion="4.2%" />
             <ChannelRow name="Zomato Featured" reach="8,500" conversion="6.8%" />
             <ChannelRow name="Direct SMS" reach="4,000" conversion="2.1%" />
-            <Button variant="outline" className="w-full mt-2">Connect New Channel</Button>
+            <Button variant="outline" className="w-full mt-2 font-bold cursor-pointer">Connect New Channel</Button>
           </CardContent>
         </Card>
       </div>
@@ -68,11 +68,11 @@ export default function MarketingPage() {
 
 function GrowthMetric({ label, value, change }: any) {
   return (
-    <Card className="border-none shadow-sm">
+    <Card className="border-none shadow-sm bg-white">
       <CardContent className="p-6">
-        <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-1">{label}</p>
+        <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-1">{label}</p>
         <div className="flex items-baseline gap-2">
-          <h3 className="text-2xl font-black">{value}</h3>
+          <h3 className="text-3xl font-black text-foreground tracking-tight">{value}</h3>
           <span className="text-xs font-bold text-emerald-600">{change}</span>
         </div>
       </CardContent>
@@ -82,16 +82,18 @@ function GrowthMetric({ label, value, change }: any) {
 
 function CampaignRecommendation({ title, description, potential }: any) {
   return (
-    <div className="p-4 border rounded-xl bg-muted/5 space-y-2">
+    <div className="p-4 border rounded-xl bg-muted/5 space-y-2 group hover:bg-primary/5 transition-colors border-border/50">
       <div className="flex justify-between items-start">
-        <h4 className="font-bold text-sm">{title}</h4>
-        <Badge variant="secondary" className="bg-emerald-50 text-emerald-700 font-bold">High Potential</Badge>
+        <h4 className="font-bold text-sm text-foreground">{title}</h4>
+        <Badge variant="secondary" className="bg-emerald-50 text-emerald-700 font-bold border-none">High Potential</Badge>
       </div>
       <p className="text-xs text-muted-foreground leading-relaxed">{description}</p>
       <div className="flex items-center justify-between pt-2">
-        <span className="text-[10px] font-bold text-muted-foreground uppercase">Gain: {potential}</span>
-        <Button variant="link" className="p-0 h-auto text-xs font-bold text-primary group">
-          Launch Now <ArrowRight className="h-3 w-3 ml-1 transition-transform group-hover:translate-x-1" />
+        <span className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">Gain: {potential}</span>
+        <Button asChild variant="link" className="p-0 h-auto text-xs font-black text-primary group cursor-pointer">
+          <span className="flex items-center">
+            Launch Now <ArrowRight className="h-3 w-3 ml-1 transition-transform group-hover:translate-x-1" />
+          </span>
         </Button>
       </div>
     </div>
@@ -100,14 +102,14 @@ function CampaignRecommendation({ title, description, potential }: any) {
 
 function ChannelRow({ name, reach, conversion }: any) {
   return (
-    <div className="flex items-center justify-between py-1">
+    <div className="flex items-center justify-between py-1 border-b border-border/30 last:border-0 pb-3">
       <div>
-        <p className="text-sm font-bold">{name}</p>
-        <p className="text-[10px] text-muted-foreground">Reach: {reach}</p>
+        <p className="text-sm font-bold text-foreground">{name}</p>
+        <p className="text-[10px] text-muted-foreground font-medium uppercase tracking-wider">Reach: {reach}</p>
       </div>
       <div className="text-right">
         <p className="text-sm font-black text-primary">{conversion}</p>
-        <p className="text-[10px] text-muted-foreground uppercase tracking-widest font-bold">Conv.</p>
+        <p className="text-[10px] text-muted-foreground uppercase tracking-widest font-black">Conv.</p>
       </div>
     </div>
   );
