@@ -1,10 +1,9 @@
-
 import type {Metadata} from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'QSR Compass | Revenue OS',
-  description: 'AI-Powered QSR Franchise Management Dashboard',
+  title: 'Pulse | Revenue OS',
+  description: 'AI-Powered Business Intelligence for Modern Franchise Chains',
 };
 
 export default function RootLayout({

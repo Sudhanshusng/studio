@@ -1,10 +1,9 @@
-
 'use client';
 
 import { SidebarProvider, Sidebar, SidebarContent, SidebarHeader, SidebarFooter, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarTrigger, SidebarInset, SidebarGroup, SidebarGroupLabel, SidebarGroupContent } from '@/components/ui/sidebar';
 import { Separator } from '@/components/ui/separator';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { LayoutDashboard, Store, BarChart3, Settings, Bell, Search, LogOut, Pizza, Users, TrendingUp, HelpCircle, MessageSquare, Sparkles } from 'lucide-react';
+import { LayoutDashboard, Store, Settings, Bell, Search, LogOut, Activity, Users, TrendingUp, HelpCircle, MessageSquare, Sparkles } from 'lucide-react';
 import { usePathname, useRouter } from 'next/navigation';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
@@ -40,9 +39,9 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           <SidebarHeader className="h-16 flex items-center px-6">
             <div className="flex items-center gap-3">
               <div className="bg-primary p-2 rounded-xl shadow-lg shadow-primary/20">
-                <Pizza className="h-5 w-5 text-white" />
+                <Activity className="h-5 w-5 text-white" />
               </div>
-              <span className="font-bold text-lg text-foreground tracking-tight">QSR Compass</span>
+              <span className="font-bold text-lg text-foreground tracking-tight">Pulse</span>
             </div>
           </SidebarHeader>
           <SidebarContent>

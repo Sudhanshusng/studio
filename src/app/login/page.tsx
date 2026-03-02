@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState } from 'react';
@@ -9,7 +8,7 @@ import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Pizza, ShieldCheck, Store } from 'lucide-react';
+import { Activity, ShieldCheck, Store } from 'lucide-react';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -32,9 +31,9 @@ export default function LoginPage() {
       <div className="w-full max-w-md space-y-8">
         <div className="flex flex-col items-center text-center">
           <div className="bg-primary p-3 rounded-2xl mb-4 shadow-lg shadow-primary/20">
-            <Pizza className="h-8 w-8 text-white" />
+            <Activity className="h-8 w-8 text-white" />
           </div>
-          <h1 className="text-3xl font-bold tracking-tight text-foreground">QSR Compass</h1>
+          <h1 className="text-3xl font-bold tracking-tight text-foreground">Pulse</h1>
           <p className="text-muted-foreground mt-2">Revenue OS for Modern Franchise Chains</p>
         </div>
 
@@ -102,7 +101,7 @@ export default function LoginPage() {
         </Tabs>
 
         <p className="text-center text-xs text-muted-foreground">
-          &copy; 2024 QSR Compass Inc. All rights reserved.
+          &copy; 2024 Pulse Inc. All rights reserved.
         </p>
       </div>
     </div>
