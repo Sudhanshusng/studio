@@ -6,7 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Badge } from '@/components/ui/badge';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Button } from '@/components/ui/button';
-import { MOCK_STORES, StoreStatus } from '@/app/lib/mock-data';
+import { MOCK_STORES, StoreStatus, MOCK_REVENUE_TRENDS } from '@/app/lib/mock-data';
 import { adminAiActionCenter, type AdminAiActionCenterOutput } from '@/ai/flows/admin-ai-action-center';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, ResponsiveContainer, LineChart, Line, Legend } from 'recharts';
 import { TrendingUp, TrendingDown, Star, Store as StoreIcon, Package, IndianRupee, Sparkles, Filter, Download } from 'lucide-react';
