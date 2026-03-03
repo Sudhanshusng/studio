@@ -1,9 +1,8 @@
-
 'use client';
 
 import { SidebarProvider, Sidebar, SidebarContent, SidebarHeader, SidebarFooter, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarTrigger, SidebarInset, SidebarGroup, SidebarGroupLabel, SidebarGroupContent } from '@/components/ui/sidebar';
 import { Separator } from '@/components/ui/separator';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Avatar, AvatarFallback, AvatarImage } from '@/avatar';
 import { LayoutDashboard, Store, Settings, Bell, Search, LogOut, Activity, Users, TrendingUp, HelpCircle, MessageSquare, Sparkles, CalendarCheck } from 'lucide-react';
 import { usePathname, useRouter } from 'next/navigation';
 import { Input } from '@/components/ui/input';

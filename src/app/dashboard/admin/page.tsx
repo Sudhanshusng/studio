@@ -1,4 +1,3 @@
-
 'use client';
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -7,6 +6,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { MOCK_STORES, StoreStatus } from '@/app/lib/mock-data';
 import { TrendingUp, TrendingDown, Star, Filter, Download, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
+import { Button } from '@/components/ui/button';
 
 export default function AdminDashboard() {
   const statusColor = (status: StoreStatus) => {
