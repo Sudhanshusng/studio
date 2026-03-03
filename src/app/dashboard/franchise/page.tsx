@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { MOCK_STORES } from '@/app/lib/mock-data';
 import { TrendingUp, TrendingDown, AlertCircle, ChevronRight, Calendar, Info, RefreshCcw } from 'lucide-react';
+import { Separator } from '@/components/ui/separator';
 import Link from 'next/link';
 
 export default function FranchiseDashboard() {

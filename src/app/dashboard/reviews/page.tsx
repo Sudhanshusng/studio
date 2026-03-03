@@ -5,9 +5,9 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { MOCK_REVIEWS } from '@/app/lib/mock-data';
-import { Star, ThumbsUp, ThumbsDown, Send, Sparkles, CheckCircle2, MessageSquare, ArrowLeft, Info, ChevronDown, ChevronUp } from 'lucide-react';
-import Link from 'next/link';
+import { Star, ThumbsUp, ThumbsDown, Send, Sparkles, CheckCircle2, MessageSquare, ArrowLeft, Info, ChevronDown, ChevronUp, AlertCircle } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
+import Link from 'next/link';
 
 export default function ReviewsPage() {
   const [expandedReply, setExpandedReply] = useState<string | null>(null);

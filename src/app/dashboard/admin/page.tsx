@@ -5,9 +5,9 @@ import { Badge } from '@/components/ui/badge';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { MOCK_STORES, StoreStatus } from '@/app/lib/mock-data';
 import { TrendingUp, TrendingDown, Star, Filter, Download, ArrowRight, Store, AlertCircle } from 'lucide-react';
+import { Separator } from '@/components/ui/separator';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Separator } from '@/components/ui/separator';
 
 export default function AdminDashboard() {
   const statusColor = (status: StoreStatus) => {

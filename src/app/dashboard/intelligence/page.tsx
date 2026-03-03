@@ -5,8 +5,8 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Sparkles, ArrowLeft, Info, CheckCircle2, BarChart3, Clock, Calendar, TrendingUp } from 'lucide-react';
-import Link from 'next/link';
 import { Separator } from '@/components/ui/separator';
+import Link from 'next/link';
 
 export default function IntelligencePage() {
   const [implemented, setImplemented] = useState<string | null>(null);
