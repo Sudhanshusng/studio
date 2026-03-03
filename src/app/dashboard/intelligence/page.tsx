@@ -1,12 +1,10 @@
 'use client';
 
 import { useState } from 'react';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Sparkles, ArrowLeft, Info, CheckCircle2, BarChart3, Clock, Calendar, TrendingUp } from 'lucide-react';
+import { CheckCircle2, Info, TrendingUp, Clock, BarChart3, AlertCircle } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
-import Link from 'next/link';
 
 export default function IntelligencePage() {
   const [implemented, setImplemented] = useState<string | null>(null);
@@ -15,34 +13,38 @@ export default function IntelligencePage() {
   const heatmapHours = ['12p', '2p', '4p', '6p', '8p', '10p'];
 
   return (
-    <div className="max-w-6xl mx-auto space-y-8 animate-in fade-in duration-500">
+    <div className="max-w-[1200px] mx-auto space-y-6 animate-in fade-in duration-500 pb-10">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-border pb-4">
         <div>
-          <h1 className="text-xl font-bold tracking-tight text-foreground">Weekly Operations Review</h1>
-          <p className="text-muted-foreground text-[13px] font-medium mt-0.5">Comprehensive audit and recommended growth strategy</p>
+          <h1>Weekly Operations Review</h1>
+          <p className="text-muted-foreground text-[14px] font-medium">Where did we lose revenue and what are we fixing?</p>
         </div>
-        <div className="flex gap-6">
-          <IntelligenceStat label="Orders Analyzed" value="1,240" />
-          <IntelligenceStat label="Net Revenue" value="₹4.5L" />
-          <IntelligenceStat label="Rating Trend" value="+0.1" status="up" />
+        <div className="flex gap-8">
+          <div className="text-right">
+            <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Orders Analyzed</p>
+            <p className="text-[20px] font-bold">1,240</p>
+          </div>
+          <div className="text-right">
+            <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Revenue Leakage</p>
+            <p className="text-[20px] font-bold text-rose-600">₹14.2k</p>
+          </div>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        {/* LEFT: WEEKLY AUDIT & OPPORTUNITIES */}
-        <div className="lg:col-span-7 space-y-8">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        {/* LEFT: STRATEGY & STEPS */}
+        <div className="lg:col-span-7 space-y-6">
           
-          {/* PRIMARY FOCUS CARD */}
           <section className="space-y-4">
-            <h2 className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest px-1">Primary Focus of the Week</h2>
-            <div className="border border-border rounded-lg bg-white overflow-hidden">
-              <div className="bg-primary/5 p-5 border-b border-border">
-                <h3 className="text-sm font-bold text-foreground">Opportunity: Tuesday 6-8PM Booster</h3>
-                <p className="text-[12px] text-muted-foreground mt-1 leading-relaxed">
-                  Tuesdays 6-8PM are 60% slower than peak weekends. Recovering 40% of this gap is our primary objective.
+            <h2 className="text-[14px] font-bold text-muted-foreground uppercase tracking-widest px-1">Highest Priority Growth Opportunity</h2>
+            <div className="operational-card border-l-4 border-l-primary">
+              <div className="bg-primary/5 p-6 border-b border-border">
+                <h3 className="text-[16px] font-bold text-foreground">Boost Tuesday 6-8PM Sales</h3>
+                <p className="text-[13px] text-muted-foreground mt-2 leading-relaxed">
+                  Tuesdays 6-8PM window is your largest single leakage point. Recovering this gap could increase monthly revenue by up to ₹8,000.
                 </p>
               </div>
-              <div className="p-5 space-y-4">
+              <div className="p-6 space-y-4">
                 <StrategyStep 
                   number={1}
                   title="Run ₹50 Local Promo"
@@ -65,40 +67,45 @@ export default function IntelligencePage() {
                   desc="Direct notifications to high-frequency regular customers."
                 />
               </div>
-              <div className="p-5 pt-0">
+              
+              <div className="p-6 pt-0">
                 <details className="group">
-                  <summary className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest cursor-pointer hover:text-foreground flex items-center gap-1.5">
-                    <Info className="h-3 w-3" /> How we estimated this
+                  <summary className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest cursor-pointer hover:text-foreground flex items-center gap-1.5">
+                    <Info className="h-3.5 w-3.5" /> How we estimated this
                   </summary>
-                  <div className="mt-2 text-[11px] text-muted-foreground italic bg-muted/20 p-3 rounded">
-                    Calculated by comparing Tuesday slow slots to peak weekend capacity. Estimate assumes 40% gap recovery using current average order value (₹388).
+                  <div className="mt-3 text-[12px] text-muted-foreground leading-relaxed bg-muted/20 p-4 rounded border border-border">
+                    <p className="font-bold mb-1 underline">Assumptions:</p>
+                    <ul className="list-disc list-inside space-y-1">
+                      <li>Compared Tuesday 6-8PM sales to Saturday peak capacity.</li>
+                      <li>Assumed 40% conservative recovery rate.</li>
+                      <li>Based on current Average Order Value (₹388).</li>
+                    </ul>
                   </div>
                 </details>
               </div>
             </div>
           </section>
 
-          {/* IMPLEMENTATION LOOP */}
-          <Card className="border border-border shadow-none">
-            <CardContent className="p-6 text-center space-y-5">
+          <Card className="operational-card">
+            <CardContent className="card-padding text-center space-y-5">
               <div className="space-y-1">
-                <h3 className="text-sm font-bold">Action Status</h3>
+                <h3 className="text-[15px] font-bold">Action Status</h3>
                 <p className="text-[12px] text-muted-foreground">Confirm implementation to track performance impact next week.</p>
               </div>
               <div className="flex flex-wrap justify-center gap-3">
                 <Button 
                   variant={implemented === 'yes' ? 'default' : 'outline'} 
                   size="sm"
-                  className="h-9 px-6 text-[11px] font-bold rounded cursor-pointer"
+                  className="h-9 px-6 font-bold rounded cursor-pointer"
                   onClick={() => setImplemented('yes')}
                 >
-                  {implemented === 'yes' && <CheckCircle2 className="mr-1.5 h-3.5 w-3.5" />}
+                  {implemented === 'yes' && <CheckCircle2 className="mr-1.5 h-4 w-4" />}
                   Implemented
                 </Button>
                 <Button 
                   variant={implemented === 'planned' ? 'secondary' : 'outline'} 
                   size="sm"
-                  className="h-9 px-6 text-[11px] font-bold rounded cursor-pointer"
+                  className="h-9 px-6 font-bold rounded cursor-pointer"
                   onClick={() => setImplemented('planned')}
                 >
                   Planned
@@ -106,7 +113,7 @@ export default function IntelligencePage() {
                 <Button 
                   variant="outline" 
                   size="sm"
-                  className="h-9 px-6 text-[11px] font-bold rounded cursor-pointer text-muted-foreground"
+                  className="h-9 px-6 font-bold rounded cursor-pointer text-muted-foreground"
                   onClick={() => setImplemented('na')}
                 >
                   Not Applicable
@@ -116,73 +123,50 @@ export default function IntelligencePage() {
           </Card>
         </div>
 
-        {/* RIGHT: SUMMARY STATS & HEATMAP */}
-        <div className="lg:col-span-5 space-y-8">
-          {/* BIGGEST OPPORTUNITY */}
+        {/* RIGHT: HEATMAP & SUMMARY */}
+        <div className="lg:col-span-5 space-y-6">
           <section className="space-y-4">
-            <h2 className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest px-1">Weekly Improvement Strategy</h2>
-            <Card className="border-border shadow-none bg-emerald-50/30">
-              <CardContent className="p-6 space-y-5">
-                <div className="space-y-1">
-                  <h3 className="text-sm font-bold text-emerald-900 uppercase tracking-tighter">Maximize Off-Peak Sales</h3>
-                  <p className="text-[12px] text-emerald-700 font-medium leading-relaxed">Our audit identifies the Tuesday 6-8PM slot as your highest recovery probability.</p>
-                </div>
-                <div className="pt-4 border-t border-emerald-100">
-                  <p className="text-[9px] font-bold text-emerald-600 uppercase tracking-widest mb-1">Estimated Gain (Conservative)</p>
-                  <p className="text-2xl font-bold text-emerald-900 tracking-tight">₹5k – ₹8k / month</p>
-                </div>
-                <div className="flex items-center gap-1.5 text-[11px] text-emerald-600 font-bold bg-white/50 p-2 rounded">
-                  <Info className="h-3.5 w-3.5" />
-                  Confidence Level: High
-                </div>
-              </CardContent>
-            </Card>
+            <h2 className="text-[14px] font-bold text-muted-foreground uppercase tracking-widest px-1">Revenue Loss Areas</h2>
+            <div className="space-y-3">
+              <LossAreaCard label="Slow Mid-Week Windows" value="₹8,200" risk="High" />
+              <LossAreaCard label="Unanswered Feedback" value="₹3,400" risk="Medium" />
+              <LossAreaCard label="Menu Item Drop-off" value="₹2,600" risk="Low" />
+            </div>
           </section>
 
-          {/* BUSINESS HEATMAP */}
           <section className="space-y-4">
-            <h2 className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest px-1 text-center lg:text-left">Business Activity Heatmap</h2>
-            <Card className="border border-border shadow-none bg-white">
-              <CardContent className="p-4 space-y-4">
-                <div className="grid grid-cols-8 gap-1">
+            <h2 className="text-[14px] font-bold text-muted-foreground uppercase tracking-widest px-1">Business Activity Heatmap</h2>
+            <Card className="operational-card">
+              <CardContent className="p-5 space-y-5">
+                <div className="grid grid-cols-8 gap-1.5">
                   <div className="h-4 w-4" />
-                  {heatmapHours.map(h => <div key={h} className="text-[8px] text-muted-foreground text-center font-bold uppercase">{h}</div>)}
+                  {heatmapHours.map(h => <div key={h} className="text-[9px] text-muted-foreground text-center font-bold uppercase">{h}</div>)}
                 </div>
                 {heatmapDays.map(day => (
-                  <div key={day} className="grid grid-cols-8 gap-1">
-                    <div className="text-[9px] text-muted-foreground font-bold uppercase text-left self-center">{day}</div>
+                  <div key={day} className="grid grid-cols-8 gap-1.5">
+                    <div className="text-[10px] text-muted-foreground font-bold uppercase text-left self-center">{day}</div>
                     {Array(7).fill(0).map((_, i) => (
                       <div 
                         key={i} 
-                        className={`h-4 w-full rounded-sm ${day === 'Fri' && i >= 4 ? 'bg-primary' : i >= 3 ? 'bg-primary/30' : 'bg-muted/40'}`} 
+                        className={`h-5 w-full rounded-sm border border-border/10 ${day === 'Fri' && i >= 4 ? 'bg-primary' : i >= 3 ? 'bg-primary/30' : 'bg-muted/30'}`} 
                       />
                     ))}
                   </div>
                 ))}
-                <div className="flex items-center justify-between pt-2 border-t border-border mt-2">
-                  <span className="text-[9px] text-muted-foreground font-bold">Most Activity: Fri 7PM-9PM</span>
-                  <div className="flex gap-1.5">
-                    <div className="h-2 w-2 rounded-sm bg-muted/40" />
-                    <div className="h-2 w-2 rounded-sm bg-primary/30" />
-                    <div className="h-2 w-2 rounded-sm bg-primary" />
+                <div className="pt-4 border-t border-border mt-2 space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[11px] text-muted-foreground font-bold">Lowest Conversion Window</span>
+                    <span className="text-[11px] font-bold text-rose-600">Tue 6PM – 8PM</span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-[11px] text-muted-foreground font-bold">Highest Profit Window</span>
+                    <span className="text-[11px] font-bold text-emerald-600">Fri 7PM – 10PM</span>
                   </div>
                 </div>
               </CardContent>
             </Card>
           </section>
         </div>
-      </div>
-    </div>
-  );
-}
-
-function IntelligenceStat({ label, value, status }: any) {
-  return (
-    <div className="text-right">
-      <p className="text-[9px] font-bold text-muted-foreground uppercase tracking-widest mb-0.5">{label}</p>
-      <div className="flex items-center justify-end gap-1.5">
-        <p className="text-lg font-bold text-foreground">{value}</p>
-        {status === 'up' && <TrendingUp className="h-3.5 w-3.5 text-emerald-600" />}
       </div>
     </div>
   );
@@ -190,20 +174,32 @@ function IntelligenceStat({ label, value, status }: any) {
 
 function StrategyStep({ number, title, impact, time, desc }: any) {
   return (
-    <div className="flex items-start gap-4 p-3 rounded border border-border bg-muted/5 group hover:bg-muted/10 transition-colors">
-      <div className="h-7 w-7 shrink-0 bg-foreground text-white rounded flex items-center justify-center font-bold text-sm">
+    <div className="flex items-start gap-4 p-4 rounded border border-border bg-muted/5 group hover:bg-muted/10 transition-colors">
+      <div className="h-8 w-8 shrink-0 bg-foreground text-white rounded flex items-center justify-center font-bold text-sm">
         {number}
       </div>
       <div className="flex-1 space-y-1">
         <div className="flex items-center justify-between gap-2">
-          <h4 className="text-[13px] font-bold text-foreground">{title}</h4>
-          <div className="flex gap-1.5">
-            <span className="text-[9px] font-bold px-1.5 bg-muted rounded text-muted-foreground">{time}</span>
-            <span className="text-[9px] font-bold px-1.5 bg-emerald-50 text-emerald-700 rounded border border-emerald-100">{impact}</span>
+          <h4 className="text-[14px] font-bold text-foreground">{title}</h4>
+          <div className="flex gap-2">
+            <span className="text-[10px] font-bold px-2 py-0.5 bg-muted rounded text-muted-foreground tracking-widest">{time}</span>
+            <span className="text-[10px] font-bold px-2 py-0.5 bg-emerald-50 text-emerald-700 rounded border border-emerald-100 tracking-widest">{impact}</span>
           </div>
         </div>
-        <p className="text-[11px] text-muted-foreground font-medium leading-tight">{desc}</p>
+        <p className="text-[12px] text-muted-foreground font-medium leading-relaxed">{desc}</p>
       </div>
+    </div>
+  );
+}
+
+function LossAreaCard({ label, value, risk }: any) {
+  return (
+    <div className="operational-card card-padding flex items-center justify-between">
+      <div>
+        <p className="text-[13px] font-bold text-foreground">{label}</p>
+        <p className={`text-[10px] font-bold uppercase tracking-widest mt-1 ${risk === 'High' ? 'text-rose-600' : 'text-muted-foreground'}`}>Risk: {risk}</p>
+      </div>
+      <p className="text-[16px] font-bold text-foreground">{value}</p>
     </div>
   );
 }
