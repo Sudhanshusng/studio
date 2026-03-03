@@ -89,9 +89,9 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                 <p className="text-sm font-bold truncate text-foreground">{isAdmin ? 'Brand HQ' : 'Arjun Mehta'}</p>
                 <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider truncate">{isAdmin ? 'Organization Admin' : 'Store Owner'}</p>
               </div>
-              <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-destructive transition-colors cursor-pointer" onClick={handleLogout}>
+              <button className="text-muted-foreground hover:text-destructive transition-colors cursor-pointer ml-auto" onClick={handleLogout}>
                 <LogOut className="h-4 w-4" />
-              </Button>
+              </button>
             </div>
           </SidebarFooter>
         </Sidebar>
