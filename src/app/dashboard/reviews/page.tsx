@@ -1,10 +1,9 @@
-
 'use client';
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { MOCK_REVIEWS } from '@/app/lib/data-jargon-free';
+import { MOCK_REVIEWS } from '@/app/lib/mock-data';
 import { Star, ThumbsUp, ThumbsDown, Send, Sparkles, CheckCircle2, MessageSquare, ArrowLeft, Info } from 'lucide-react';
 import Link from 'next/link';
 
