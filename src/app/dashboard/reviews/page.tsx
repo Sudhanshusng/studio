@@ -5,26 +5,33 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { MOCK_REVIEWS } from '@/app/lib/mock-data';
-import { Star, ThumbsUp, ThumbsDown, Send, Sparkles, CheckCircle2, MessageSquare } from 'lucide-react';
+import { Star, ThumbsUp, ThumbsDown, Send, Sparkles, CheckCircle2, MessageSquare, ArrowLeft } from 'lucide-react';
+import Link from 'next/link';
 
 export default function ReviewsPage() {
   const sentiment = { positive: 65, neutral: 20, negative: 15 };
 
   return (
     <div className="space-y-12 animate-in fade-in slide-in-from-bottom-4 duration-700">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b pb-8">
-        <div className="space-y-2">
-          <h1 className="text-4xl font-black text-foreground tracking-tight">Customer Feedback.</h1>
-          <p className="text-muted-foreground text-lg">Understand sentiment and recover lost customers.</p>
-        </div>
-        <div className="flex gap-8">
-          <div className="text-right">
-            <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-1">Response Rate</p>
-            <p className="text-2xl font-black text-foreground">68% <span className="text-xs font-medium text-muted-foreground">/ Target: 80%</span></p>
+      <div className="space-y-6">
+        <Button asChild variant="ghost" className="pl-0 text-muted-foreground hover:text-foreground">
+          <Link href="/dashboard/franchise"><ArrowLeft className="mr-2 h-4 w-4" /> Back to Plan</Link>
+        </Button>
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b pb-8">
+          <div className="space-y-2">
+            <h1 className="text-4xl font-black text-foreground tracking-tight italic">Customer Feedback.</h1>
+            <p className="text-muted-foreground text-lg font-medium">Understand sentiment and recover lost customers.</p>
           </div>
-          <Badge className="bg-rose-100 text-rose-700 font-black px-6 py-2 border-rose-200 self-center rounded-full shadow-sm">
-            3 Unanswered
-          </Badge>
+          <div className="flex gap-8">
+            <div className="text-right">
+              <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-1">Response Rate</p>
+              <p className="text-2xl font-black text-foreground">68% <span className="text-xs font-medium text-muted-foreground">/ Target: 80%</span></p>
+            </div>
+            <div className="text-right">
+              <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-1">Waiting Replies</p>
+              <p className="text-2xl font-black text-rose-600">3</p>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -33,7 +40,7 @@ export default function ReviewsPage() {
         <div className="lg:col-span-4 space-y-8">
           <Card className="border-none shadow-sm bg-white ring-1 ring-border/50">
             <CardHeader>
-              <CardTitle className="text-sm font-bold uppercase tracking-widest text-muted-foreground">Sentiment Breakdown</CardTitle>
+              <CardTitle className="text-sm font-bold uppercase tracking-widest text-muted-foreground">Sentiment Overview</CardTitle>
             </CardHeader>
             <CardContent className="space-y-6">
               <SentimentRow label="Positive" percentage={sentiment.positive} color="bg-emerald-500" />
@@ -44,7 +51,7 @@ export default function ReviewsPage() {
 
           <Card className="border-none shadow-2xl bg-white ring-1 ring-primary/5 overflow-hidden">
             <CardHeader className="bg-primary/5 border-b border-primary/10">
-              <CardTitle className="text-sm font-bold flex items-center gap-2 text-primary">
+              <CardTitle className="text-sm font-bold flex items-center gap-2 text-primary uppercase tracking-widest">
                 <Sparkles className="h-4 w-4" />
                 Theme Intelligence
               </CardTitle>
@@ -83,7 +90,7 @@ export default function ReviewsPage() {
                       <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest">{review.date}</span>
                     </div>
                     {review.replied && (
-                      <Badge className="bg-emerald-50 text-emerald-700 border-emerald-100 h-6 text-[10px] font-black uppercase tracking-widest rounded-full">
+                      <Badge className="bg-emerald-50 text-emerald-700 border-emerald-100 h-6 text-[10px] font-black uppercase tracking-widest rounded-full border-none">
                         <CheckCircle2 className="h-3 w-3 mr-1.5" /> Replied
                       </Badge>
                     )}
@@ -143,7 +150,7 @@ function ThemeSection({ icon: Icon, title, items, color, bg, border }: any) {
       </div>
       <div className="flex flex-wrap gap-2">
         {items.map((item: string) => (
-          <Badge key={item} variant="secondary" className={`${bg} ${color} ${border} font-bold px-3 py-1 rounded-full`}>
+          <Badge key={item} variant="secondary" className={`${bg} ${color} ${border} font-bold px-3 py-1 rounded-full border-none shadow-sm`}>
             {item}
           </Badge>
         ))}

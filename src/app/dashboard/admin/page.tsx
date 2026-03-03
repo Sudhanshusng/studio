@@ -5,9 +5,10 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Badge } from '@/components/ui/badge';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { MOCK_STORES, StoreStatus } from '@/app/lib/mock-data';
-import { TrendingUp, TrendingDown, Star, Filter, Download, ArrowRight, Activity } from 'lucide-react';
+import { TrendingUp, TrendingDown, Star, Filter, Download, ArrowRight, Activity, Users } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
+import { Separator } from '@/components/ui/separator';
 
 export default function AdminDashboard() {
   const statusColor = (status: StoreStatus) => {
@@ -23,7 +24,7 @@ export default function AdminDashboard() {
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div className="space-y-2">
           <h1 className="text-4xl font-black tracking-tight text-foreground italic">Multi-Store View.</h1>
-          <p className="text-muted-foreground text-lg font-medium">Monitoring Pulse Hospitality Group performance.</p>
+          <p className="text-muted-foreground text-lg font-medium">Monitoring Pulse Hospitality Group performance across all outlets.</p>
         </div>
         <div className="flex items-center gap-4">
           <div className="text-right">
@@ -39,15 +40,18 @@ export default function AdminDashboard() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <HealthScoreCard label="Brand Health Score" value={84} change="+5" />
-        <HealthScoreCard label="Review Response" value={68} target={80} unit="%" />
-        <HealthScoreCard label="Avg Rating" value={4.4} target={4.5} unit="/ 5" />
+        <StatCard label="Brand Health Score" value={84} change="+5" color="emerald" />
+        <StatCard label="Review Response Rate" value={68} target={80} unit="%" color="amber" />
+        <StatCard label="Avg Rating" value={4.4} target={4.5} unit="/ 5" color="emerald" />
       </div>
 
       <Card className="border-none shadow-sm bg-white ring-1 ring-border/50 overflow-hidden">
         <CardHeader className="p-8 pb-4">
           <div className="flex items-center justify-between">
-            <CardTitle className="text-[12px] font-bold uppercase tracking-widest text-muted-foreground">Store Performance Ranking</CardTitle>
+            <div>
+              <CardTitle className="text-[12px] font-bold uppercase tracking-widest text-muted-foreground">Performance Ranking</CardTitle>
+              <CardDescription className="text-xs font-medium mt-1">Showing stores ordered by health score</CardDescription>
+            </div>
             <div className="flex gap-2">
               <Button variant="ghost" size="icon" className="h-8 w-8 hover:bg-muted cursor-pointer"><Filter className="h-4 w-4" /></Button>
               <Button variant="ghost" size="icon" className="h-8 w-8 hover:bg-muted cursor-pointer"><Download className="h-4 w-4" /></Button>
@@ -58,7 +62,7 @@ export default function AdminDashboard() {
           <Table>
             <TableHeader>
               <TableRow className="bg-muted/30 border-none">
-                <TableHead className="w-[100px] font-bold uppercase tracking-[0.1em] text-[10px] px-8">Rank</TableHead>
+                <TableHead className="w-[80px] font-bold uppercase tracking-[0.1em] text-[10px] px-8">Rank</TableHead>
                 <TableHead className="font-bold uppercase tracking-[0.1em] text-[10px]">Store Outlet</TableHead>
                 <TableHead className="font-bold uppercase tracking-[0.1em] text-[10px]">Revenue (Wk)</TableHead>
                 <TableHead className="font-bold uppercase tracking-[0.1em] text-[10px]">Rating</TableHead>
@@ -88,8 +92,11 @@ export default function AdminDashboard() {
                     </div>
                   </TableCell>
                   <TableCell>
-                    <div className="h-1.5 w-24 bg-muted rounded-full overflow-hidden">
-                      <div className={`h-full ${store.healthScore >= 80 ? 'bg-emerald-500' : 'bg-rose-500'}`} style={{ width: `${store.healthScore}%` }} />
+                    <div className="flex items-center gap-4">
+                      <div className="h-1.5 w-24 bg-muted rounded-full overflow-hidden">
+                        <div className={`h-full ${store.healthScore >= 80 ? 'bg-emerald-500' : store.healthScore >= 60 ? 'bg-amber-500' : 'bg-rose-500'}`} style={{ width: `${store.healthScore}%` }} />
+                      </div>
+                      <span className="text-[11px] font-black">{store.healthScore}%</span>
                     </div>
                   </TableCell>
                   <TableCell className="text-right px-8">
@@ -112,21 +119,18 @@ export default function AdminDashboard() {
   );
 }
 
-function HealthScoreCard({ label, value, change, target, unit = '' }: any) {
+function StatCard({ label, value, change, target, unit = '', color }: any) {
+  const isEmerald = color === 'emerald';
   return (
     <Card className="border-none shadow-sm bg-white ring-1 ring-border/50">
       <CardContent className="p-8 space-y-4">
         <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">{label}</p>
         <div className="flex items-end justify-between">
           <h3 className="text-4xl font-black text-foreground tracking-tight">{value}{unit}</h3>
-          {change && <span className="text-emerald-600 font-black text-sm">{change} vs last wk</span>}
+          {change && <span className={`font-black text-sm ${isEmerald ? 'text-emerald-600' : 'text-amber-600'}`}>{change} vs last wk</span>}
           {target && <span className="text-muted-foreground font-bold text-xs italic">Target: {target}{unit}</span>}
         </div>
       </CardContent>
     </Card>
   );
-}
-
-function Separator({ orientation, className }: any) {
-  return <div className={`bg-border ${orientation === 'vertical' ? 'w-[1px] h-full' : 'h-[1px] w-full'} ${className}`} />;
 }

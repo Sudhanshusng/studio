@@ -25,7 +25,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   const navigation = [
     { name: 'Week Plan', href: isAdmin ? '/dashboard/admin' : '/dashboard/franchise', icon: CalendarCheck },
     { name: 'Customer Feedback', href: '/dashboard/reviews', icon: MessageSquare },
-    { name: 'Growth Engine', href: '/dashboard/intelligence', icon: Sparkles },
+    { name: 'AI Intelligence', href: '/dashboard/intelligence', icon: Sparkles },
     { name: 'Marketing', href: '/dashboard/marketing', icon: TrendingUp },
     { name: 'Settings', href: '/dashboard/settings', icon: Settings },
   ];
@@ -50,7 +50,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               <div className="bg-primary p-1.5 rounded-lg shadow-sm">
                 <Activity className="h-4 w-4 text-white" />
               </div>
-              <span className="font-bold text-lg text-foreground tracking-tight">pulse</span>
+              <span className="font-bold text-lg text-foreground tracking-tight italic">pulse.</span>
             </Link>
           </SidebarHeader>
           <SidebarContent>
@@ -63,11 +63,11 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                       <SidebarMenuButton 
                         asChild 
                         isActive={pathname === item.href}
-                        className="h-10 px-3 group data-[active=true]:bg-white data-[active=true]:shadow-sm data-[active=true]:text-primary transition-all duration-200"
+                        className="h-10 px-3 group data-[active=true]:bg-white data-[active=true]:shadow-sm data-[active=true]:text-primary transition-all duration-200 rounded-xl"
                       >
                         <Link href={item.href}>
                           <item.icon className="h-4.5 w-4.5 group-data-[active=true]:text-primary" />
-                          <span className="font-medium text-[13px]">{item.name}</span>
+                          <span className="font-semibold text-[13px]">{item.name}</span>
                         </Link>
                       </SidebarMenuButton>
                     </SidebarMenuItem>
@@ -83,10 +83,10 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                 <AvatarFallback className="text-[10px] font-bold">{isAdmin ? 'AD' : 'AM'}</AvatarFallback>
               </Avatar>
               <div className="flex-1 overflow-hidden">
-                <p className="text-[12px] font-semibold truncate text-foreground">{isAdmin ? 'Brand HQ' : 'Arjun Mehta'}</p>
+                <p className="text-[12px] font-bold truncate text-foreground">{isAdmin ? 'Brand HQ' : 'Arjun Mehta'}</p>
                 <p className="text-[10px] font-medium text-muted-foreground uppercase tracking-wider truncate">{isAdmin ? 'Organization Admin' : 'Spice House'}</p>
               </div>
-              <button className="text-muted-foreground hover:text-destructive transition-colors ml-auto" onClick={handleLogout}>
+              <button className="text-muted-foreground hover:text-destructive transition-colors ml-auto cursor-pointer" onClick={handleLogout}>
                 <LogOut className="h-3.5 w-3.5" />
               </button>
             </div>
@@ -104,24 +104,24 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             </div>
 
             <div className="flex items-center gap-4">
-              <Button variant="ghost" size="icon" className="h-9 w-9 relative hover:bg-muted">
+              <Button variant="ghost" size="icon" className="h-9 w-9 relative hover:bg-muted cursor-pointer">
                 <Bell className="h-4.5 w-4.5 text-muted-foreground" />
                 <span className="absolute top-2 right-2 h-1.5 w-1.5 bg-primary rounded-full" />
               </Button>
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="outline" className="h-9 gap-2 px-3 border-border/50 text-[12px] font-semibold rounded-lg shadow-sm hover:bg-muted">
+                  <Button variant="outline" className="h-9 gap-2 px-3 border-border/50 text-[12px] font-bold rounded-xl shadow-sm hover:bg-muted cursor-pointer">
                     Profile
                   </Button>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="w-56 mt-2 rounded-xl">
+                <DropdownMenuContent align="end" className="w-56 mt-2 rounded-xl shadow-xl border-border/50">
                   <DropdownMenuLabel className="font-bold">My Account</DropdownMenuLabel>
                   <DropdownMenuSeparator />
-                  <DropdownMenuItem asChild className="cursor-pointer">
+                  <DropdownMenuItem asChild className="cursor-pointer font-medium">
                     <Link href="/dashboard/settings">Settings</Link>
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
-                  <DropdownMenuItem onClick={handleLogout} className="text-destructive font-semibold cursor-pointer">
+                  <DropdownMenuItem onClick={handleLogout} className="text-destructive font-bold cursor-pointer">
                     <LogOut className="mr-2 h-4 w-4" />
                     Logout
                   </DropdownMenuItem>
