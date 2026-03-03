@@ -1,163 +1,141 @@
 
 'use client';
 
+import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Sparkles, Calendar, TrendingUp, AlertCircle, CheckCircle2, IndianRupee, Star, Package } from 'lucide-react';
-import { MOCK_STORES } from '@/app/lib/mock-data';
+import { Sparkles, ArrowLeft, TrendingUp, Info, CheckCircle2, ChevronRight, MessageCircle } from 'lucide-react';
+import Link from 'next/link';
 
 export default function IntelligencePage() {
-  const store = MOCK_STORES[0];
+  const [implemented, setImplemented] = useState<string | null>(null);
 
   return (
-    <div className="space-y-8">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight text-foreground flex items-center gap-3">
-            <Sparkles className="h-8 w-8 text-primary" />
-            AI Weekly Brief
-          </h1>
-          <p className="text-muted-foreground">3 things holding back your revenue this week</p>
-        </div>
-        <Badge variant="secondary" className="bg-primary/5 text-primary font-bold px-4 py-1">
-          Last 7 Days Analysis
-        </Badge>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <SummaryItem label="Orders Analyzed" value="1,240" />
-        <SummaryItem label="Revenue Analyzed" value="₹4.5L" />
-        <SummaryItem label="Avg Rating" value="4.6" />
-      </div>
-
+    <div className="max-w-4xl mx-auto space-y-10 pb-20">
       <div className="space-y-4">
-        <h3 className="text-lg font-black tracking-tight uppercase text-muted-foreground/60">Act on these today</h3>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <ActionItem 
-            title="Reply to 3 negative reviews" 
-            impact="High" 
-            time="10 mins" 
-            description="Addressing the recent delivery complaints will recover approximately 3-5% in potential lost loyalty."
-            icon={Star}
-          />
-          <ActionItem 
-            title="Create 'Tuesday Night' Promo" 
-            impact="Medium" 
-            time="15 mins" 
-            description="Your 6PM-8PM Tuesday slot is consistently 40% lower than Monday. A 10% discount could bridge this."
-            icon={TrendingUp}
-          />
-          <ActionItem 
-            title="Check packaging for Paneer Tikka" 
-            impact="High" 
-            time="5 mins" 
-            description="3 reviews mentioned 'cold food' for this specific item. A foil-wrap audit is recommended."
-            icon={Package}
-          />
-          <ActionItem 
-            title="Feature Paneer Tikka on Zomato" 
-            impact="Medium" 
-            time="5 mins" 
-            description="It's your highest rated item but currently has low visibility on delivery platforms."
-            icon={IndianRupee}
-          />
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-8">
-          <Card className="border-none shadow-sm">
-            <CardHeader>
-              <CardTitle className="text-lg">This Period vs Last</CardTitle>
-            </CardHeader>
-            <CardContent className="p-0">
-              <table className="w-full text-sm">
-                <thead>
-                  <tr className="border-b bg-muted/10">
-                    <th className="text-left p-4 font-bold text-muted-foreground uppercase tracking-widest text-[10px]">Metric</th>
-                    <th className="text-left p-4 font-bold text-muted-foreground uppercase tracking-widest text-[10px]">Current</th>
-                    <th className="text-left p-4 font-bold text-muted-foreground uppercase tracking-widest text-[10px]">Previous</th>
-                    <th className="text-right p-4 font-bold text-muted-foreground uppercase tracking-widest text-[10px]">Change</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y">
-                  <ComparisonRow label="Revenue" current="₹4,50,000" prev="₹3,90,000" change="+15.2%" isGood={true} />
-                  <ComparisonRow label="Orders" current="1,200" prev="1,105" change="+8.5%" isGood={true} />
-                  <ComparisonRow label="Rating" current="4.6" prev="4.5" change="+0.1" isGood={true} />
-                  <ComparisonRow label="Response Rate" current="68%" prev="75%" change="-7.0%" isGood={false} />
-                </tbody>
-              </table>
-            </CardContent>
-          </Card>
-        </div>
-
-        <div className="lg:col-span-4">
-          <Card className="border-none shadow-sm h-full flex flex-col">
-            <CardHeader>
-              <CardTitle className="text-lg">Business Heatmap</CardTitle>
-              <CardDescription>Busiest hours per day</CardDescription>
-            </CardHeader>
-            <CardContent className="flex-1 flex flex-col justify-between">
-              <div className="grid grid-cols-7 gap-1 h-32">
-                {Array(28).fill(0).map((_, i) => (
-                  <div key={i} className={`rounded-sm ${i % 7 === 4 || i % 7 === 5 ? 'bg-primary/80' : 'bg-primary/20'}`} />
-                ))}
-              </div>
-              <p className="text-xs text-muted-foreground mt-4 leading-relaxed italic">
-                "Most activity Friday 7PM–9PM. Staffing should be at 100% capacity during this window."
-              </p>
-            </CardContent>
-          </Card>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function SummaryItem({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="bg-white p-4 rounded-xl border-none shadow-sm">
-      <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-1">{label}</p>
-      <p className="text-2xl font-black text-foreground">{value}</p>
-    </div>
-  );
-}
-
-function ActionItem({ title, impact, time, description, icon: Icon }: any) {
-  return (
-    <Card className="border-none shadow-sm group hover:ring-1 hover:ring-primary/20 transition-all">
-      <CardContent className="p-6">
-        <div className="flex items-start gap-4">
-          <div className="mt-1 p-2 bg-primary/5 rounded-lg text-primary">
-            <Icon className="h-5 w-5" />
+        <Button asChild variant="ghost" className="pl-0 text-muted-foreground hover:text-foreground">
+          <Link href="/dashboard/franchise"><ArrowLeft className="mr-2 h-4 w-4" /> Back to Week Plan</Link>
+        </Button>
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div className="space-y-2">
+            <h1 className="text-4xl font-black text-foreground tracking-tight">Best Revenue Move</h1>
+            <p className="text-xl text-muted-foreground">Boost Tuesday 6–8PM Sales</p>
           </div>
-          <div className="flex-1 space-y-2">
-            <div className="flex items-center justify-between">
-              <h4 className="font-bold text-foreground">{title}</h4>
-              <div className="flex gap-2">
-                <Badge variant="outline" className={`${impact === 'High' ? 'text-rose-600 bg-rose-50 border-rose-100' : 'text-primary bg-primary/5 border-primary/10'} h-5 text-[10px]`}>
-                  {impact} Impact
-                </Badge>
-                <Badge variant="outline" className="h-5 text-[10px] border-border/50">{time}</Badge>
-              </div>
+          <Badge className="bg-emerald-100 text-emerald-700 font-bold px-4 py-1.5 border-emerald-200">₹8,000 Potential</Badge>
+        </div>
+      </div>
+
+      {/* WHY THIS EXISTS */}
+      <section className="space-y-4">
+        <h2 className="text-xs font-black text-muted-foreground uppercase tracking-widest flex items-center gap-2">
+          <Info className="h-4 w-4" />
+          Why This Opportunity Exists
+        </h2>
+        <Card className="border-none shadow-sm bg-white">
+          <CardContent className="p-8">
+            <p className="text-lg text-foreground leading-relaxed">
+              Your store is currently seeing a significant drop in order volume between 6PM and 8PM every Tuesday. 
+              While Monday and Wednesday remain steady, Tuesday represents a "demand gap" that can be recovered 
+              through targeted outreach to your existing customer base.
+            </p>
+          </CardContent>
+        </Card>
+      </section>
+
+      {/* THE 3 CLEAR STEPS */}
+      <section className="space-y-6">
+        <h2 className="text-xs font-black text-muted-foreground uppercase tracking-widest flex items-center gap-2">
+          <CheckCircle2 className="h-4 w-4" />
+          The 3 Clear Steps
+        </h2>
+        <div className="space-y-4">
+          <StepCard 
+            number={1}
+            title="Run ₹50 Local Promo"
+            reason="Lowers the barrier for budget-conscious Tuesday diners."
+            time="5 mins"
+            impact="₹2,400 est."
+          />
+          <StepCard 
+            number={2}
+            title="Feature top-selling item"
+            reason="Using Paneer Tikka as a 'loss leader' increases basket size."
+            time="2 mins"
+            impact="₹1,800 est."
+          />
+          <StepCard 
+            number={3}
+            title="Promote via WhatsApp"
+            reason="Remind your 400+ regular customers about the Tuesday special."
+            time="10 mins"
+            impact="₹3,800 est."
+          />
+        </div>
+      </section>
+
+      {/* TRANSPARENCY */}
+      <Card className="border-none shadow-sm bg-muted/20">
+        <CardHeader className="pb-2">
+          <CardTitle className="text-sm font-bold flex items-center gap-2">
+            <TrendingUp className="h-4 w-4 text-primary" />
+            How we calculated this
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <p className="text-xs text-muted-foreground leading-relaxed italic">
+            We compared your slow Tuesday slot to your average peak slot. 
+            By assuming a conservative 40% demand recovery using your current Average Order Value (AOV) of ₹375, 
+            the projected revenue lift falls within the ₹5k–₹8k range per month.
+          </p>
+        </CardContent>
+      </Card>
+
+      {/* CONFIRMATION */}
+      <div className="bg-white p-8 rounded-2xl border shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="space-y-1">
+          <h3 className="text-lg font-black text-foreground">Have you implemented this?</h3>
+          <p className="text-sm text-muted-foreground">We'll track the impact for your next weekly brief.</p>
+        </div>
+        <div className="flex gap-3">
+          <Button 
+            variant={implemented === 'yes' ? 'default' : 'outline'} 
+            className="font-bold cursor-pointer"
+            onClick={() => setImplemented('yes')}
+          >
+            Yes, implemented
+          </Button>
+          <Button 
+            variant={implemented === 'not' ? 'secondary' : 'outline'} 
+            className="font-bold cursor-pointer"
+            onClick={() => setImplemented('not')}
+          >
+            Not yet
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function StepCard({ number, title, reason, time, impact }: any) {
+  return (
+    <Card className="border-none shadow-sm bg-white hover:ring-2 hover:ring-primary/10 transition-all group">
+      <CardContent className="p-6 flex items-start gap-6">
+        <div className="h-10 w-10 shrink-0 bg-primary text-white rounded-full flex items-center justify-center font-black text-lg shadow-lg shadow-primary/20">
+          {number}
+        </div>
+        <div className="flex-1 space-y-2">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-2">
+            <h4 className="text-xl font-black text-foreground tracking-tight">{title}</h4>
+            <div className="flex gap-3">
+              <Badge variant="outline" className="text-[10px] font-black uppercase tracking-widest">{time} req.</Badge>
+              <Badge variant="outline" className="text-[10px] font-black uppercase tracking-widest text-emerald-600 border-emerald-100 bg-emerald-50">{impact}</Badge>
             </div>
-            <p className="text-sm text-muted-foreground leading-relaxed">{description}</p>
-            <Button variant="link" className="p-0 h-auto text-xs font-bold text-primary">Take Action →</Button>
           </div>
+          <p className="text-muted-foreground leading-relaxed font-medium">{reason}</p>
         </div>
       </CardContent>
     </Card>
-  );
-}
-
-function ComparisonRow({ label, current, prev, change, isGood }: any) {
-  return (
-    <tr>
-      <td className="p-4 font-medium text-foreground">{label}</td>
-      <td className="p-4">{current}</td>
-      <td className="p-4 text-muted-foreground">{prev}</td>
-      <td className={`p-4 text-right font-bold ${isGood ? 'text-emerald-600' : 'text-rose-600'}`}>{change}</td>
-    </tr>
   );
 }

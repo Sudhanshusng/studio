@@ -1,9 +1,10 @@
+
 'use client';
 
 import { SidebarProvider, Sidebar, SidebarContent, SidebarHeader, SidebarFooter, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarTrigger, SidebarInset, SidebarGroup, SidebarGroupLabel, SidebarGroupContent } from '@/components/ui/sidebar';
 import { Separator } from '@/components/ui/separator';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { LayoutDashboard, Store, Settings, Bell, Search, LogOut, Activity, Users, TrendingUp, HelpCircle, MessageSquare, Sparkles } from 'lucide-react';
+import { LayoutDashboard, Store, Settings, Bell, Search, LogOut, Activity, Users, TrendingUp, HelpCircle, MessageSquare, Sparkles, CalendarCheck } from 'lucide-react';
 import { usePathname, useRouter } from 'next/navigation';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
@@ -16,16 +17,15 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   const isAdmin = pathname.includes('/admin');
 
   const navigation = [
-    { name: 'Dashboard', href: isAdmin ? '/dashboard/admin' : '/dashboard/franchise', icon: LayoutDashboard },
+    { name: 'Your Week Plan', href: isAdmin ? '/dashboard/admin' : '/dashboard/franchise', icon: CalendarCheck },
     { name: 'Customer Feedback', href: '/dashboard/reviews', icon: MessageSquare },
-    { name: 'AI Intelligence', href: '/dashboard/intelligence', icon: Sparkles },
+    { name: 'Growth Opportunities', href: '/dashboard/intelligence', icon: Sparkles },
     { name: 'Marketing', href: '/dashboard/marketing', icon: TrendingUp },
     { name: 'Settings', href: '/dashboard/settings', icon: Settings },
   ];
 
   if (isAdmin) {
-    // Admin specific navigation inserts
-    navigation.splice(1, 0, { name: 'Store Fleet', href: '/dashboard/admin', icon: Store });
+    navigation.splice(1, 0, { name: 'Brand Overview', href: '/dashboard/admin', icon: Store });
     navigation.splice(2, 0, { name: 'Owner Directory', href: '/dashboard/owners', icon: Users });
   }
 
@@ -47,7 +47,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           </SidebarHeader>
           <SidebarContent>
             <SidebarGroup>
-              <SidebarGroupLabel className="uppercase tracking-widest text-[10px] font-black text-muted-foreground/60 mb-2">Main Navigation</SidebarGroupLabel>
+              <SidebarGroupLabel className="uppercase tracking-widest text-[10px] font-black text-muted-foreground/60 mb-2">Main</SidebarGroupLabel>
               <SidebarGroupContent>
                 <SidebarMenu>
                   {navigation.map((item) => (
@@ -67,22 +67,6 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                 </SidebarMenu>
               </SidebarGroupContent>
             </SidebarGroup>
-
-            <SidebarGroup className="mt-auto">
-              <SidebarGroupLabel className="uppercase tracking-widest text-[10px] font-black text-muted-foreground/60">Support</SidebarGroupLabel>
-              <SidebarGroupContent>
-                <SidebarMenu>
-                  <SidebarMenuItem>
-                    <SidebarMenuButton asChild className="h-11 px-4 cursor-pointer">
-                      <Link href="/dashboard/settings">
-                        <HelpCircle className="h-5 w-5" />
-                        <span className="font-semibold">Documentation</span>
-                      </Link>
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
-                </SidebarMenu>
-              </SidebarGroupContent>
-            </SidebarGroup>
           </SidebarContent>
           <SidebarFooter className="p-4 border-t border-border/50 bg-muted/5">
             <div className="flex items-center gap-3 px-2 py-2">
@@ -91,8 +75,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                 <AvatarFallback className="font-bold">{isAdmin ? 'AD' : 'AM'}</AvatarFallback>
               </Avatar>
               <div className="flex-1 overflow-hidden">
-                <p className="text-sm font-bold truncate text-foreground">{isAdmin ? 'Super Admin' : 'Arjun Mehta'}</p>
-                <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider truncate">{isAdmin ? 'Brand HQ' : 'Owner'}</p>
+                <p className="text-sm font-bold truncate text-foreground">{isAdmin ? 'Brand HQ' : 'Arjun Mehta'}</p>
+                <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider truncate">{isAdmin ? 'Organization Admin' : 'Store Owner'}</p>
               </div>
               <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-destructive transition-colors cursor-pointer" onClick={handleLogout}>
                 <LogOut className="h-4 w-4" />
@@ -106,12 +90,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             <div className="flex items-center gap-4 flex-1">
               <SidebarTrigger />
               <Separator orientation="vertical" className="h-6" />
-              <div className="relative w-full max-w-md hidden sm:block">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                <Input 
-                  placeholder="Search metrics or insights..." 
-                  className="pl-9 bg-muted/30 border-none h-10 ring-offset-background font-medium focus-visible:bg-muted/50"
-                />
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-black text-muted-foreground uppercase tracking-widest">{isAdmin ? 'Admin Console' : 'Spice House - Koramangala'}</span>
               </div>
             </div>
 
@@ -123,20 +103,14 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button variant="outline" className="gap-3 hidden sm:flex border-border/50 bg-white h-10 px-4 font-bold rounded-lg shadow-sm cursor-pointer">
-                    <div className="flex flex-col items-end leading-none">
-                      <span className="text-xs font-black">{isAdmin ? 'Brand HQ' : 'Spice House'}</span>
-                      <span className="text-[9px] text-muted-foreground uppercase tracking-wider">{isAdmin ? 'Admin' : 'Store #1024'}</span>
-                    </div>
+                    Account
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-56 mt-2">
                   <DropdownMenuLabel className="font-bold">My Account</DropdownMenuLabel>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem asChild className="font-medium cursor-pointer">
-                    <Link href="/dashboard/settings">Profile Settings</Link>
-                  </DropdownMenuItem>
-                  <DropdownMenuItem asChild className="font-medium cursor-pointer">
-                    <Link href="/dashboard/settings">Notification Prefs</Link>
+                    <Link href="/dashboard/settings">Settings</Link>
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem onClick={handleLogout} className="text-rose-600 font-bold cursor-pointer">
