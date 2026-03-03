@@ -110,13 +110,3 @@ export const MOCK_HOURLY_ORDERS = [
   { hour: '9pm', orders: 110 },
   { hour: '10pm', orders: 50 },
 ];
-
-export const MOCK_REVENUE_TRENDS = [
-  { date: 'Mon', revenue: 42000, orders: 120 },
-  { date: 'Tue', revenue: 38000, orders: 105 },
-  { date: 'Wed', revenue: 45000, orders: 130 },
-  { date: 'Thu', revenue: 51000, orders: 145 },
-  { date: 'Fri', revenue: 62000, orders: 180 },
-  { date: 'Sat', revenue: 75000, orders: 220 },
-  { date: 'Sun', revenue: 68000, orders: 195 },
-];
