@@ -13,6 +13,8 @@ export interface Store {
   todayRevenueChange: number;
   orders: number;
   ordersChange: number;
+  todayOrders: number;
+  todayOrdersChange: number;
   aov: number;
   aovChange: number;
   cancellations: number;
@@ -38,6 +40,8 @@ export const MOCK_STORES: Store[] = [
     todayRevenueChange: 8.4,
     orders: 1200,
     ordersChange: 8.5,
+    todayOrders: 112,
+    todayOrdersChange: 5.4,
     aov: 375,
     aovChange: 2.1,
     cancellations: 4,
@@ -65,6 +69,8 @@ export const MOCK_STORES: Store[] = [
     todayRevenueChange: -5.2,
     orders: 850,
     ordersChange: -5.2,
+    todayOrders: 48,
+    todayOrdersChange: -12.5,
     aov: 310,
     aovChange: -1.5,
     cancellations: 12,

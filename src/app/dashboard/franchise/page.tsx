@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -56,11 +57,11 @@ export default function FranchiseDashboard() {
             subtext="vs. yesterday"
           />
           <MetricCard 
-            label="Revenue (Wk)" 
-            value={`₹${store.revenue.toLocaleString()}`} 
-            change={+18.2} 
-            trend="up" 
-            subtext="vs. last week"
+            label="Orders Today" 
+            value={store.todayOrders} 
+            change={store.todayOrdersChange} 
+            trend={store.todayOrdersChange >= 0 ? "up" : "down"} 
+            subtext="vs. yesterday"
           />
           <MetricCard 
             label="Avg Rating" 
