@@ -7,25 +7,26 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { MOCK_STORES, MOCK_HOURLY_ORDERS } from '@/app/lib/mock-data';
-import { TrendingUp, TrendingDown, Sparkles, AlertCircle, ArrowRight, CheckCircle2, ChevronRight, Calendar, Info } from 'lucide-react';
+import { TrendingUp, TrendingDown, Sparkles, AlertCircle, ArrowRight, ChevronRight, Calendar, Info, CheckCircle2 } from 'lucide-react';
 import Link from 'next/link';
-import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis, Tooltip, Cell } from 'recharts';
+import { Bar, BarChart, ResponsiveContainer, XAxis, Tooltip, Cell } from 'recharts';
 
 export default function FranchiseDashboard() {
   const [timeRange, setTimeRange] = useState('7d');
   const store = MOCK_STORES[0]; // Spice House - Koramangala
+  const isHighDependency = store.sources.some(s => s.value > 70);
 
   return (
     <div className="space-y-12 animate-in fade-in slide-in-from-bottom-4 duration-700">
-      {/* HEADER WITH DATE FILTER */}
+      {/* HEADER WITH MONDAY MORNING HEADLINE */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div className="space-y-2">
           <div className="flex items-center gap-2 text-primary font-bold text-sm uppercase tracking-widest">
             <div className="h-2 w-2 rounded-full bg-primary animate-pulse" />
             Live: {store.name}
           </div>
-          <h1 className="text-4xl font-extrabold tracking-tight text-foreground italic">Good morning, Arjun.</h1>
-          <p className="text-muted-foreground text-lg font-medium">Here's your week plan. Focused actions to grow your revenue.</p>
+          <h1 className="text-4xl font-extrabold tracking-tight text-foreground italic">Here's your weekend performed.</h1>
+          <p className="text-muted-foreground text-lg font-medium">Strong Friday performance. Sunday slightly below trend.</p>
         </div>
         
         <div className="flex items-center gap-3 bg-white p-2 rounded-xl shadow-sm ring-1 ring-border/50">
@@ -47,18 +48,18 @@ export default function FranchiseDashboard() {
       {/* 1️⃣ KPI CARDS (TOP ROW) */}
       <section className="grid grid-cols-1 md:grid-cols-4 gap-4">
         <MetricCard 
-          label="Today's Sales" 
-          value={`₹${store.todayRevenue.toLocaleString()}`} 
-          change={store.todayRevenueChange} 
-          trend={store.todayRevenueChange >= 0 ? "up" : "down"}
-          subtext="vs. yesterday"
+          label="Weekend Revenue" 
+          value={`₹${store.weekendRevenue.toLocaleString()}`} 
+          change={store.lastWeekendRevenueChange} 
+          trend={store.lastWeekendRevenueChange >= 0 ? "up" : "down"}
+          subtext="vs. last weekend"
         />
         <MetricCard 
-          label="Total Orders" 
-          value={store.orders} 
-          change={store.ordersChange} 
-          trend={store.ordersChange >= 0 ? "up" : "down"} 
-          subtext="vs. last week"
+          label="Today's Orders" 
+          value={store.todayOrders} 
+          change={store.todayOrdersChange} 
+          trend={store.todayOrdersChange >= 0 ? "up" : "down"} 
+          subtext="vs. yesterday"
         />
         <MetricCard 
           label="Avg Order Value" 
@@ -92,16 +93,18 @@ export default function FranchiseDashboard() {
                   </svg>
                   <div className="absolute flex flex-col items-center">
                     <span className="text-4xl font-black text-foreground">{store.healthScore}</span>
-                    <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">On Track</span>
+                    <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">{store.healthLabel}</span>
                   </div>
                 </div>
-                <p className="text-[11px] font-black text-emerald-600">+{store.scoreChange} vs last week</p>
+                <p className={`text-[11px] font-black ${store.scoreChange >= 0 ? 'text-emerald-600' : 'text-rose-600'}`}>
+                  {store.scoreChange >= 0 ? '+' : ''}{store.scoreChange} vs last week
+                </p>
               </div>
 
               <div className="space-y-4 pt-4 border-t border-border/50">
                 <HealthBar label="Revenue Performance" value={95} />
                 <HealthBar label="Order Growth" value={88} />
-                <HealthBar label="Customer Feedback" value={92} />
+                <HealthBar label="Customer Sentiment" value={92} />
                 <HealthBar label="Review Response Rate" value={68} />
                 <HealthBar label="Consistency" value={85} />
                 <div className="flex items-center gap-1.5 pt-2 text-[10px] text-muted-foreground italic">
@@ -129,9 +132,11 @@ export default function FranchiseDashboard() {
                   </div>
                 </div>
               ))}
-              <p className="text-[10px] font-medium text-rose-600 bg-rose-50 p-2 rounded-lg italic">
-                High dependency on Swiggy may reduce margins.
-              </p>
+              {isHighDependency && (
+                <p className="text-[10px] font-medium text-rose-600 bg-rose-50 p-2 rounded-lg italic">
+                  High dependency on one platform may reduce margins.
+                </p>
+              )}
             </CardContent>
           </Card>
         </div>
@@ -168,17 +173,20 @@ export default function FranchiseDashboard() {
                   </Bar>
                 </BarChart>
               </ResponsiveContainer>
+              <p className="text-[11px] text-muted-foreground font-medium italic mt-4">
+                Note: Tuesdays 6-8PM are consistently slower than your peak time.
+              </p>
             </CardContent>
           </Card>
 
-          {/* 5️⃣ NEEDS YOUR ATTENTION */}
+          {/* 5️⃣ NEEDS YOUR ATTENTION (PRIORITIZED 3) */}
           <div className="space-y-4">
             <h2 className="text-[12px] font-bold text-muted-foreground uppercase tracking-widest">Needs Your Attention</h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <AttentionCard 
                 type="Critical" 
                 title="3 unanswered 1-star reviews" 
-                desc="Affecting your ranking" 
+                desc="Directly affecting your platform visibility ranking." 
                 action="Reply Now" 
                 href="/dashboard/reviews" 
                 color="rose"
@@ -186,15 +194,15 @@ export default function FranchiseDashboard() {
               <AttentionCard 
                 type="Warning" 
                 title="Tuesday 6-8PM low orders" 
-                desc="Consistently slow slot" 
+                desc="Consistently slow slot for the last 30 days." 
                 action="Create Promo" 
                 href="/dashboard/marketing" 
                 color="amber"
               />
               <AttentionCard 
                 type="Opportunity" 
-                title="Paneer Tikka dropping" 
-                desc="Orders down 40% this wk" 
+                title="Cold food mentioned 4 times" 
+                desc="Packaging issues detected in recent customer feedback." 
                 action="Check Prep" 
                 href="/dashboard/intelligence" 
                 color="emerald"
@@ -202,7 +210,7 @@ export default function FranchiseDashboard() {
             </div>
           </div>
 
-          {/* 6️⃣ TODAY’S OPPORTUNITY */}
+          {/* 6️⃣ THIS WEEK'S BEST REVENUE MOVE */}
           <Card className="border-none shadow-2xl bg-white ring-1 ring-primary/5 overflow-hidden relative group rounded-2xl">
             <div className="absolute top-0 right-0 p-8 opacity-[0.03] group-hover:opacity-[0.08] transition-opacity">
               <Sparkles className="h-40 w-40 text-primary" />
@@ -211,18 +219,19 @@ export default function FranchiseDashboard() {
               <div className="space-y-4">
                 <div className="flex items-center gap-2">
                   <Badge className="bg-primary/10 text-primary font-black uppercase tracking-widest text-[10px] border-none px-3 py-1">
-                    AI Opportunity
+                    Best Revenue Move
                   </Badge>
-                  <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Confidence: 80%</span>
+                  <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest">Confidence: High</span>
                 </div>
                 <h3 className="text-3xl font-black text-foreground tracking-tight leading-tight">Boost Tuesday 6-8PM Sales</h3>
                 <p className="text-muted-foreground font-medium leading-relaxed max-w-md">
-                  Based on last 30 days demand patterns, capturing this slot can significantly grow your revenue with zero extra overhead.
+                  Tuesdays between 6-8PM are 60% slower than your peak time. Capturing this gap is your highest probability growth move this week.
                 </p>
                 <div className="flex items-baseline gap-2">
-                  <span className="text-4xl font-black text-emerald-600">₹18,000</span>
-                  <span className="text-[12px] font-bold text-muted-foreground uppercase tracking-widest">Potential Monthly Gain</span>
+                  <span className="text-4xl font-black text-emerald-600">₹5,000 – ₹8,000</span>
+                  <span className="text-[12px] font-bold text-muted-foreground uppercase tracking-widest">Est. Monthly Gain</span>
                 </div>
+                <p className="text-[10px] text-muted-foreground italic">Based on last 30 days demand patterns.</p>
               </div>
               <Button asChild size="lg" className="h-16 px-10 text-md font-bold shadow-xl shadow-primary/20 rounded-xl cursor-pointer">
                 <Link href="/dashboard/intelligence" className="flex items-center">

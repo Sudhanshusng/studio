@@ -4,8 +4,8 @@
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { MOCK_REVIEWS } from '@/app/lib/mock-data';
-import { Star, ThumbsUp, ThumbsDown, Send, Sparkles, CheckCircle2, MessageSquare, ArrowLeft } from 'lucide-react';
+import { MOCK_REVIEWS } from '@/app/lib/data-jargon-free';
+import { Star, ThumbsUp, ThumbsDown, Send, Sparkles, CheckCircle2, MessageSquare, ArrowLeft, Info } from 'lucide-react';
 import Link from 'next/link';
 
 export default function ReviewsPage() {
@@ -25,7 +25,7 @@ export default function ReviewsPage() {
           <div className="flex gap-8">
             <div className="text-right">
               <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-1">Response Rate</p>
-              <p className="text-2xl font-black text-foreground">68% <span className="text-xs font-medium text-muted-foreground">/ Target: 80%</span></p>
+              <p className="text-2xl font-black text-foreground">62% <span className="text-xs font-medium text-muted-foreground">/ Target: 80%</span></p>
             </div>
             <div className="text-right">
               <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-1">Waiting Replies</p>
@@ -68,7 +68,7 @@ export default function ReviewsPage() {
           <div className="flex items-center justify-between">
             <h3 className="font-black text-lg flex items-center gap-2">
               <MessageSquare className="h-5 w-5 text-muted-foreground" />
-              Recent Feed ({MOCK_REVIEWS.length})
+              Recent Feed
             </h3>
             <div className="flex gap-1 bg-muted/30 p-1 rounded-lg">
               <Button variant="ghost" size="sm" className="text-[11px] font-black uppercase tracking-wider px-4">All</Button>
@@ -95,7 +95,7 @@ export default function ReviewsPage() {
                       </Badge>
                     )}
                   </div>
-                  <p className="text-xl font-medium text-foreground mb-8 leading-relaxed italic italic">"{review.comment}"</p>
+                  <p className="text-xl font-medium text-foreground mb-8 leading-relaxed italic">"{review.comment}"</p>
                   
                   {!review.replied && (
                     <div className="p-6 rounded-2xl bg-muted/20 border border-border/50 space-y-4">

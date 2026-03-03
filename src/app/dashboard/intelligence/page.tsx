@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Sparkles, ArrowLeft, Info, CheckCircle2, ChevronRight, TrendingUp, Calendar, Clock, Map } from 'lucide-react';
+import { Sparkles, ArrowLeft, Info, CheckCircle2, TrendingUp, Clock, Calendar } from 'lucide-react';
 import Link from 'next/link';
 
 export default function IntelligencePage() {
@@ -34,43 +34,62 @@ export default function IntelligencePage() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-        {/* PRIMARY FOCUS */}
+        {/* PRIMARY FOCUS - THE STRATEGY */}
         <div className="lg:col-span-7 space-y-10">
           <section className="space-y-6">
             <div className="flex items-center gap-2">
               <Sparkles className="h-4 w-4 text-primary" />
-              <h2 className="text-[12px] font-bold text-muted-foreground uppercase tracking-widest">Act on this today</h2>
+              <h2 className="text-[12px] font-bold text-muted-foreground uppercase tracking-widest">Primary Focus of the Week</h2>
             </div>
-            <div className="space-y-4">
-              <ExecutionStepCard 
-                number={1}
-                title="Run ₹50 Local Promo (Tue 6-8PM)"
-                reason="Capturing this slot increases conversion by 14%."
-                time="5 mins"
-                impact="₹2,400 est."
-              />
-              <ExecutionStepCard 
-                number={2}
-                title="Reply to 3 waiting reviews"
-                reason="Unanswered critical reviews reduce platform visibility."
-                time="10 mins"
-                impact="High impact"
-              />
-              <ExecutionStepCard 
-                number={3}
-                title="Check Paneer Tikka Prep"
-                reason="Consistent complaints about cold/raw serving detected."
-                time="15 mins"
-                impact="Retention risk"
-              />
+            
+            <div className="bg-primary/5 p-8 rounded-2xl border border-primary/10 space-y-6">
+              <div className="space-y-2">
+                <h3 className="text-2xl font-black text-foreground tracking-tight">Strategy: Tuesday 6-8PM Booster</h3>
+                <p className="text-muted-foreground font-medium">
+                  Tuesdays between 6-8PM are 60% slower than your peak time. We found that a small targeted incentive can recover 40% of this lost demand.
+                </p>
+              </div>
+
+              <div className="space-y-4">
+                <ExecutionStepCard 
+                  number={1}
+                  title="Run ₹50 Local Promo"
+                  reason="Small fixed-amount discounts convert better for family dinner segments."
+                  time="5 mins"
+                  impact="₹2,400 est."
+                />
+                <ExecutionStepCard 
+                  number={2}
+                  title="Feature Top-Selling Combo"
+                  reason="Reducing friction in order choices during slow hours increases conversion by 14%."
+                  time="10 mins"
+                  impact="₹1,800 est."
+                />
+                <ExecutionStepCard 
+                  number={3}
+                  title="Promote via WhatsApp"
+                  reason="Direct notification to regular customers for slow-day specials has an 8% higher ROI."
+                  time="5 mins"
+                  impact="₹1,200 est."
+                />
+              </div>
+
+              <div className="pt-6 border-t border-primary/10">
+                <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mb-2 flex items-center gap-1.5">
+                  <Info className="h-3 w-3" /> How we estimated this
+                </p>
+                <p className="text-xs text-muted-foreground italic leading-relaxed">
+                  We compared your current Tuesday slow slot to your peak weekend slots, assumed a conservative 40% recovery of the gap, and applied your current average order value of ₹388.
+                </p>
+              </div>
             </div>
           </section>
 
           {/* CONFIRMATION LOOP */}
           <div className="bg-white p-10 rounded-2xl border border-border/50 shadow-2xl flex flex-col items-center text-center gap-8 ring-1 ring-primary/5">
             <div className="space-y-2">
-              <h3 className="text-2xl font-black text-foreground tracking-tight">Have you implemented these?</h3>
-              <p className="text-muted-foreground font-medium">We'll track the impact and show you the results next Monday.</p>
+              <h3 className="text-2xl font-black text-foreground tracking-tight">Have you implemented this?</h3>
+              <p className="text-muted-foreground font-medium">System tracks the impact of implemented moves automatically.</p>
             </div>
             <div className="flex gap-4">
               <Button 
@@ -78,6 +97,7 @@ export default function IntelligencePage() {
                 className="h-12 px-8 font-black rounded-lg cursor-pointer"
                 onClick={() => setImplemented('yes')}
               >
+                {implemented === 'yes' ? <CheckCircle2 className="mr-2 h-4 w-4" /> : null}
                 Yes, implemented
               </Button>
               <Button 
@@ -86,6 +106,13 @@ export default function IntelligencePage() {
                 onClick={() => setImplemented('not')}
               >
                 Not yet
+              </Button>
+              <Button 
+                variant="outline" 
+                className="h-12 px-8 font-black rounded-lg cursor-pointer text-muted-foreground"
+                onClick={() => setImplemented('not-relevant')}
+              >
+                Not relevant
               </Button>
             </div>
           </div>
@@ -106,11 +133,11 @@ export default function IntelligencePage() {
                 </div>
                 <div className="pt-4 border-t border-emerald-200">
                   <p className="text-[10px] font-bold text-emerald-600 uppercase tracking-widest mb-1">Potential Monthly Gain</p>
-                  <p className="text-3xl font-black text-emerald-900 tracking-tight">₹18,000</p>
+                  <p className="text-3xl font-black text-emerald-900 tracking-tight">₹5,000 – ₹8,000</p>
                 </div>
                 <div className="flex items-center gap-1.5 text-[11px] text-emerald-600 font-bold bg-white/50 p-2 rounded-lg">
                   <Info className="h-3.5 w-3.5" />
-                  Confidence: High (80%)
+                  Confidence: High
                 </div>
               </CardContent>
             </Card>

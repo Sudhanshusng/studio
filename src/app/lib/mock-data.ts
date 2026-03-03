@@ -1,5 +1,6 @@
 
 export type StoreStatus = 'Good' | 'Needs Attention' | 'Critical';
+export type HealthLabel = 'On Track' | 'Needs Attention' | 'Critical';
 
 export interface Store {
   id: string;
@@ -7,22 +8,32 @@ export interface Store {
   location: string;
   ownerId: string;
   status: StoreStatus;
-  revenue: number;
-  revenueChange: number;
+  healthLabel: HealthLabel;
+  healthScore: number;
+  scoreChange: number;
+  
+  // Weekend Logic
+  weekendRevenue: number;
+  lastWeekendRevenueChange: number;
+  
+  // Today Metrics
   todayRevenue: number;
   todayRevenueChange: number;
-  orders: number;
-  ordersChange: number;
   todayOrders: number;
   todayOrdersChange: number;
   aov: number;
   aovChange: number;
   cancellations: number;
   cancellationsChange: number;
+  
+  // Stats
+  revenue: number;
+  revenueChange: number;
+  orders: number;
+  ordersChange: number;
   rating: number;
   ratingChange: number;
-  healthScore: number;
-  scoreChange: number;
+  
   recentReviewsSummary?: string;
   sources: { name: string; value: number; orders: number }[];
 }
@@ -34,27 +45,30 @@ export const MOCK_STORES: Store[] = [
     location: 'Bangalore, KA',
     ownerId: 'owner-1',
     status: 'Good',
-    revenue: 450000,
-    revenueChange: 15.2,
-    todayRevenue: 42500,
-    todayRevenueChange: 8.4,
-    orders: 1200,
-    ordersChange: 8.5,
-    todayOrders: 112,
-    todayOrdersChange: 5.4,
-    aov: 375,
-    aovChange: 2.1,
-    cancellations: 4,
-    cancellationsChange: -12,
-    rating: 4.6,
-    ratingChange: 0.1,
+    healthLabel: 'On Track',
     healthScore: 92,
     scoreChange: 3,
-    recentReviewsSummary: "Customers love the quick service and the hygiene standards.",
+    weekendRevenue: 72400,
+    lastWeekendRevenueChange: 18,
+    todayRevenue: 12400,
+    todayRevenueChange: 8.4,
+    todayOrders: 32,
+    todayOrdersChange: 5.4,
+    aov: 388,
+    aovChange: 2.1,
+    cancellations: 2,
+    cancellationsChange: -12,
+    revenue: 450000,
+    revenueChange: 15.2,
+    orders: 1200,
+    ordersChange: 8.5,
+    rating: 4.6,
+    ratingChange: 0.1,
+    recentReviewsSummary: "Strong Friday evening. Sunday slightly slower than usual.",
     sources: [
-      { name: 'Swiggy', value: 45, orders: 540 },
-      { name: 'Zomato', value: 40, orders: 480 },
-      { name: 'Direct', value: 15, orders: 180 },
+      { name: 'Swiggy', value: 75, orders: 900 }, // High dependency trigger
+      { name: 'Zomato', value: 15, orders: 180 },
+      { name: 'Direct', value: 10, orders: 120 },
     ]
   },
   {
@@ -63,22 +77,25 @@ export const MOCK_STORES: Store[] = [
     location: 'Mumbai, MH',
     ownerId: 'owner-2',
     status: 'Needs Attention',
-    revenue: 210000,
-    revenueChange: -12.4,
-    todayRevenue: 18000,
-    todayRevenueChange: -5.2,
-    orders: 850,
-    ordersChange: -5.2,
-    todayOrders: 48,
-    todayOrdersChange: -12.5,
-    aov: 310,
-    aovChange: -1.5,
-    cancellations: 12,
-    cancellationsChange: 25,
-    rating: 4.1,
-    ratingChange: -0.2,
+    healthLabel: 'Needs Attention',
     healthScore: 68,
     scoreChange: -7,
+    weekendRevenue: 48000,
+    lastWeekendRevenueChange: -5,
+    todayRevenue: 8500,
+    todayRevenueChange: -5.2,
+    todayOrders: 21,
+    todayOrdersChange: -12.5,
+    aov: 405,
+    aovChange: -1.5,
+    cancellations: 8,
+    cancellationsChange: 25,
+    revenue: 210000,
+    revenueChange: -12.4,
+    orders: 850,
+    ordersChange: -5.2,
+    rating: 4.1,
+    ratingChange: -0.2,
     recentReviewsSummary: "Complaints about delivery delays during peak hours.",
     sources: [
       { name: 'Swiggy', value: 55, orders: 467 },
@@ -90,9 +107,9 @@ export const MOCK_STORES: Store[] = [
 
 export const MOCK_REVIEWS = [
   { id: 'rev-1', storeId: 'store-1', rating: 5, comment: "The Paneer Tikka was fresh and hot!", sentiment: 'positive', date: '2 hours ago', replied: false },
-  { id: 'rev-2', storeId: 'store-1', rating: 2, comment: "Delivery took over an hour. Very disappointed.", sentiment: 'negative', date: '5 hours ago', replied: false },
+  { id: 'rev-2', storeId: 'store-1', rating: 1, comment: "Item was missing from my order. Cold food too.", sentiment: 'negative', date: '5 hours ago', replied: false },
   { id: 'rev-3', storeId: 'store-1', rating: 4, comment: "Good taste, but a bit pricey.", sentiment: 'neutral', date: 'Yesterday', replied: true },
-  { id: 'rev-4', storeId: 'store-1', rating: 1, comment: "Item was missing from my order.", sentiment: 'negative', date: 'Yesterday', replied: false },
+  { id: 'rev-4', storeId: 'store-1', rating: 1, comment: "Delivery took over an hour. Very disappointed.", sentiment: 'negative', date: 'Yesterday', replied: false },
   { id: 'rev-5', storeId: 'store-1', rating: 5, comment: "Excellent service at the counter.", sentiment: 'positive', date: '2 days ago', replied: true },
 ];
 
